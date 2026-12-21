@@ -230,7 +230,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="res-header">
       <div class="res-title">PDF unlocked successfully!</div>
       <button class="btn-success" onclick="downloadResult()">
-        ⬇ Download Unlocked PDF
+        Download Unlocked PDF
       </button>
     </div>
     <div class="res-body">
@@ -373,7 +373,6 @@ function validateInput() {
 function toggleEye(inputId, btnId) {
   const inp = document.getElementById(inputId), btn = document.getElementById(btnId);
   inp.type = inp.type === 'password' ? 'text' : 'password';
-  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
 }
 
 // ── BACKEND UNLOCK LOGIC ──
@@ -419,7 +418,7 @@ async function doUnlock() {
     showToast('Password removed successfully!', 'success');
 
   } catch(err) {
-    btn.innerHTML = '🔓 Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.innerHTML = 'Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     btn.disabled = false;
 
     document.getElementById('passError').textContent = 'Incorrect password or file is corrupted.';
@@ -459,7 +458,7 @@ function resetTool() {
   document.getElementById('capsWarning').classList.remove('show');
   document.getElementById('fileInput').value = '';
   
-  document.getElementById('unlockBtn').innerHTML = '🔓 Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('unlockBtn').innerHTML = 'Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.getElementById('unlockBtn').disabled = true;
   document.getElementById('unlockInfo').textContent = 'Enter password to enable unlocking';
 

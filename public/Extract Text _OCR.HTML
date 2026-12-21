@@ -44,7 +44,7 @@ nav {
 .nav-cta:hover { background:var(--red-hover); transform:translateY(-1px); }
 
 /* ── BREADCRUMB ── */
-.breadcrumb { padding:88px 48px 0; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-3); }
+.breadcrumb { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-3); }
 .breadcrumb a { color:var(--ink-3); text-decoration:none; transition:color .2s; }
 .breadcrumb a:hover { color:var(--red); }
 .breadcrumb strong { color:var(--ink-2); font-weight:500; }
@@ -181,7 +181,7 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
         </div>
 
         <button class="btn-extract" id="startBtn" onclick="doOCR()">
-          Extract Text Now
+          Extract text
         </button>
       </div>
     </div>
@@ -207,7 +207,7 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
           Copy to Clipboard
         </button>
         <button class="btn-action" id="downloadBtn" onclick="downloadText()" disabled>
-          ⬇ Save as .txt
+          Save as .txt
         </button>
       </div>
     </div>
@@ -297,14 +297,14 @@ async function doOCR() {
     document.getElementById('copyBtn').disabled = false;
     document.getElementById('downloadBtn').disabled = false;
     
-    startBtn.innerHTML = '✨ Extract Text Now';
+    startBtn.innerHTML = 'Extract text';
     startBtn.disabled = false;
     showToast('Text extracted successfully!', 'success');
 
   } catch(err) {
     console.error(err);
     overlay.classList.remove('active');
-    startBtn.innerHTML = '✨ Extract Text Now';
+    startBtn.innerHTML = 'Extract text';
     startBtn.disabled = false;
     showToast('Error extracting text. Try again.', 'error');
   }

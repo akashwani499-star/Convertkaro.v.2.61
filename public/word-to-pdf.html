@@ -55,7 +55,7 @@ input[type="file"] { display:none; }
 <nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a></nav></div></header>
 <main id="ck-main" tabindex="-1">
 
-<div class="breadcrumb" style="padding:88px 48px 0; font-size:13px;"><a href="index.html" style="color:#888; text-decoration:none;">Home</a> › <strong style="color:#333;">Word to PDF</strong></div>
+<div class="breadcrumb" style="font-size:13px;"><a href="index.html" style="color:#888; text-decoration:none;">Home</a> › <strong style="color:#333;">Word to PDF</strong></div>
 
 <div class="page-hero">
     <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#file-text"/></svg></div>
@@ -76,7 +76,7 @@ input[type="file"] { display:none; }
         <div class="uz-btn">Choose .DOCX File</div>
     </label>
 
-    <div id="loadingMsg" role="status" aria-atomic="true" class="loading-msg">⏳ Reading your document... Please wait.</div>
+    <div id="loadingMsg" role="status" aria-atomic="true" class="loading-msg">Reading your document... Please wait.</div>
 
     <div class="workspace" id="workspace">
         
@@ -90,7 +90,7 @@ input[type="file"] { display:none; }
             </div>
             <div style="display:flex; gap:12px;">
                 <button class="btn-reset" onclick="location.reload()">Cancel</button>
-                <button class="btn-primary" id="btnDownload" onclick="downloadPDF()">⬇ Download as PDF</button>
+                <button class="btn-primary" id="btnDownload" onclick="downloadPDF()">Download as PDF</button>
             </div>
         </div>
 
@@ -171,7 +171,7 @@ function handleError(err) {
 // Convert the HTML Preview into a PDF using html2pdf.js
 function downloadPDF() {
     const btn = document.getElementById('btnDownload');
-    btn.innerText = "⏳ Generating PDF...";
+    btn.innerText = "Generating PDF...";
     btn.disabled = true;
 
     const element = document.getElementById('docPreview');
@@ -187,9 +187,9 @@ function downloadPDF() {
 
     // Generate and download
     Promise.resolve().then(()=>html2pdf().set(opt).from(element).save()).then(() => {
-        btn.innerText = "✅ Download started";
+        btn.innerText = "Download started";
         setTimeout(() => {
-            btn.innerText = "⬇ Download as PDF";
+            btn.innerText = "Download as PDF";
             btn.disabled = false;
         }, 3000);
     }).catch(()=>{btn.disabled=false;btn.innerText="Retry download";alert("Could not create a PDF. Check your connection and try again.");});

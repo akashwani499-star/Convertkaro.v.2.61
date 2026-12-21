@@ -214,7 +214,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
       <div class="res-header">
         <div class="res-title">PDF Protected Successfully!</div>
-        <button class="btn-success" onclick="downloadResult()">⬇ Download PDF</button>
+        <button class="btn-success" onclick="downloadResult()">Download PDF</button>
       </div>
       <div class="res-body">
           <div style="font-size:40px;"></div>
@@ -292,10 +292,8 @@ function togglePassword() {
   const icon = document.getElementById('eyeIcon');
   if (input.type === 'password') {
     input.type = 'text';
-    icon.textContent = '👁️‍🗨️';
   } else {
     input.type = 'password';
-    icon.textContent = '👁️';
   }
 }
 

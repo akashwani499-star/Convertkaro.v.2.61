@@ -168,7 +168,7 @@
       <div class="results-title">
         Split complete! Your ZIP is ready
       </div>
-      <button class="btn-download-all" onclick="downloadZip()" id="downloadZipBtn">⬇ Download ZIP</button>
+      <button class="btn-download-all" onclick="downloadZip()" id="downloadZipBtn">Download ZIP</button>
     </div>
     <div class="results-grid" id="resultsGrid"></div>
     <div style="padding:16px 32px;border-top:1px solid var(--border);display:flex;gap:12px">
@@ -281,7 +281,7 @@ async function handleFile(file) {
     document.getElementById('fileName').textContent = file.name;
     document.getElementById('pageCountBadge').textContent = totalPages + ' pages';
     zone.classList.add('has-file');
-    document.getElementById('uzIcon').textContent = '✅';
+    document.getElementById('uzIcon').innerHTML = '<svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#circle-check"/></svg>';
     document.getElementById('uzTitle').textContent = file.name;
     document.getElementById('uzSub').textContent = `${totalPages} pages loaded — choose a split method below`;
 
@@ -329,7 +329,7 @@ async function generatePreviews() {
       thumb.dataset.page = pageNum;
       thumb.innerHTML = `
         <div class="page-check">✓</div>
-        <div style="height:130px;display:grid;place-items:center;font-size:26px;color:#ccc;background:#f8f7f4">📄</div>
+        <div style="height:130px;display:grid;place-items:center;font-size:26px;color:#ccc;background:#f8f7f4"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#file-text"/></svg></div>
         <div class="page-num">Page ${pageNum}</div>`;
       thumb.addEventListener('click', () => togglePage(pageNum, thumb));
       grid.appendChild(thumb);
@@ -553,17 +553,17 @@ function showResults() {
     card.className = 'result-card';
     card.innerHTML = `
       <div class="result-info">
-        <div class="result-name">📄 ${r.filename}</div>
+        <div class="result-name">${r.filename}</div>
         <div class="result-size">${r.size}</div>
       </div>
-      <button class="btn-dl" onclick="downloadSingle(${i})">⬇</button>
+      <button class="btn-dl" onclick="downloadSingle(${i})" aria-label="Download PDF ${i+1}"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#download"/></svg></button>
     `;
     grid.appendChild(card);
   });
 
   document.getElementById('resultsPanel').classList.add('active');
   document.getElementById('resultsPanel').scrollIntoView({behavior:'smooth', block:'start'});
-  showToast(`✅ ZIP downloaded — ${splitResults.length} file${splitResults.length!==1?'s':''}!`, 'success');
+  showToast(`ZIP downloaded — ${splitResults.length} file${splitResults.length!==1?'s':''}!`, 'success');
 }
 
 function downloadZip() {
@@ -594,7 +594,7 @@ function resetTool() {
   document.getElementById('fileInput').value = '';
 
   zone.classList.remove('has-file');
-  document.getElementById('uzIcon').textContent = '📄';
+  document.getElementById('uzIcon').innerHTML = '<svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg>';
   document.getElementById('uzTitle').textContent = 'Drop your PDF here';
   document.getElementById('uzSub').textContent   = 'or click to choose a file from your device';
 

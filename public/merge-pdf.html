@@ -97,7 +97,7 @@
     <div class="result-header">
       <div class="result-title">Merged successfully!</div>
       <button class="btn-download" id="downloadBtn" onclick="downloadResult()">
-        ⬇ Download PDF
+        Download PDF
       </button>
     </div>
     <div class="result-body">
@@ -139,7 +139,7 @@
       <a href="compress-pdf.html" class="mini-card">
         <div class="mini-icon"></div>
         <div class="mini-name">Compress PDF</div>
-        <div class="mini-desc">Reduce PDF size by %</div>
+        <div class="mini-desc">Reduce PDF file size</div>
       </a>
       <a href="protect-pdf.html" class="mini-card">
         <div class="mini-icon"></div>
@@ -302,7 +302,7 @@ function renderFileList() {
 
     const thumbHtml = f.thumbDataUrl
       ? `<img src="${f.thumbDataUrl}" alt="preview">`
-      : `<div class="thumb-emoji">📄</div>`;
+      : `<div class="thumb-emoji"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#file-text"/></svg></div>`;
 
     card.innerHTML = `
       <div class="card-thumb">
@@ -452,7 +452,7 @@ function showResultPanel(bytes, totalPages) {
 
   document.getElementById('resultPanel').classList.add('active');
   document.getElementById('resultPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  showToast(`✅ Merged! ${files.length} files → ${totalPages} pages`, 'success');
+  showToast(`Merged! ${files.length} files → ${totalPages} pages`, 'success');
 }
 
 function downloadResult() {

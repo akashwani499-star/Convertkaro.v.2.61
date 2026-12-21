@@ -313,7 +313,7 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
   <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
       <div class="result-title">PDF created successfully!</div>
-      <button class="btn-download" id="downloadBtn" onclick="downloadResult()">⬇ Download PDF</button>
+      <button class="btn-download" id="downloadBtn" onclick="downloadResult()">Download PDF</button>
     </div>
     <div class="result-body">
       <div class="result-icon"></div>
@@ -576,7 +576,7 @@ function showResultPanel(byteSize) {
   document.getElementById('resultMeta').textContent = `${files.length} images · ${formatSize(byteSize)}`;
   document.getElementById('resultPanel').classList.add('active');
   document.getElementById('resultPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  showToast(`✅ PDF created successfully!`, 'success');
+  showToast(`PDF created successfully!`, 'success');
 }
 
 function downloadResult() { if(finalBlob) triggerDownload(finalBlob, finalFileName); }

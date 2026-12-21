@@ -81,6 +81,26 @@ const fail=(label,error)=>{const text=label+' '+String(error).slice(0,240);conso
  }
  const test=async(label,fn)=>{try{await fn();console.log('CHECKPOINT OK',label)}catch(e){fail(label,e)}};
  await page.setViewportSize({width:1024,height:780});
+ await test('homepage lab samples',async()=>{
+  const lab=await browser.newPage({deviceScaleFactor:1});
+  await lab.addInitScript({content:fs.readFileSync('node_modules/web-vitals/dist/web-vitals.iife.js','utf8')+'\n;window.metrics={};for(const key of ["LCP","CLS","INP"])webVitals["on"+key](m=>window.metrics[key]=m.value,{reportAllChanges:true})'});
+  for(const width of [375,1440]){
+   await lab.setViewportSize({width,height:900});
+   await lab.goto(base);await lab.waitForTimeout(600);
+   await lab.locator('#search').click();await lab.keyboard.type('rotate',{delay:80});
+   await lab.keyboard.press('Escape');await lab.waitForTimeout(1200);
+   console.log('LABMETRIC',width,JSON.stringify(await lab.evaluate(()=>window.metrics)));
+  }
+  await lab.close();
+ });
+ await test('text actions',async()=>{
+  await open('text-tools.html');
+  await page.locator('#mainText').fill('Hindi हिंदी');
+  await page.getByText('UPPERCASE',{exact:true}).click();
+  assert.equal(await page.locator('#mainText').inputValue(),'HINDI हिंदी');
+  await page.getByText('Clear',{exact:true}).click();
+  assert.equal(await page.locator('#mainText').inputValue(),'');
+ });
  await test('search filters navigation',async()=>{
   await open('index.html');await page.keyboard.press('/');
   assert.ok(await page.locator('#search').evaluate(e=>e===document.activeElement));
@@ -115,11 +135,33 @@ const fail=(label,error)=>{const text=label+' '+String(error).slice(0,240);conso
   });
  }
  const sample={name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from(await demoPdf(require('../public/pdf-lib.min.js')))};
+ await test('merge two PDFs',async()=>{
+  await open('merge-pdf.html');
+  await page.locator('#fileInput').setInputFiles([sample,{...sample,name:'second.pdf'}]);
+  await page.locator('#mergeBtn').click();
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#downloadBtn').click()]);
+  assert.equal((await PDFDocument.load(fs.readFileSync(await file.path()))).getPageCount(),6);
+ });
  await test('keyboard DOCX picker',async()=>{
   await open('word-to-pdf.html');
   const zone=page.locator('#uploadZone');await zone.focus();
   const [chooser]=await Promise.all([page.waitForEvent('filechooser'),zone.press('Enter')]);
   assert.equal(await chooser.element().getAttribute('id'),'fileInput');
+ });
+ await test('DOCX text to PDF',async()=>{
+  await open('word-to-pdf.html');
+  const buffer=require('node:child_process').execFileSync('python3',['-c',`
+from zipfile import ZipFile
+from io import BytesIO
+import sys
+data=BytesIO()
+with ZipFile(data,'w') as z:
+ z.writestr('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Sample paragraph</w:t></w:r></w:p></w:body></w:document>')
+sys.stdout.buffer.write(data.getvalue())`]);
+  await page.locator('#fileInput').setInputFiles({name:'sample.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer});
+  await page.locator('#docPreview').filter({hasText:'Sample paragraph'}).waitFor();
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#btnDownload').click()]);
+  assert.ok((await PDFDocument.load(fs.readFileSync(await file.path()))).getPageCount()>=1);
  });
  await test('invalid PDF and recovery',async()=>{
   await open('rotate.html');await page.locator('#file').setInputFiles({...sample,buffer:Buffer.from('broken')});

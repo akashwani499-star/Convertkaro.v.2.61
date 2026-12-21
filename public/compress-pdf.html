@@ -196,7 +196,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
       <div class="result-title">Compressed successfully!</div>
-      <button class="btn-download" onclick="downloadResult()">⬇ Download PDF</button>
+      <button class="btn-download" onclick="downloadResult()">Download PDF</button>
     </div>
     <div class="result-body" style="display:flex; justify-content:space-between; align-items:center; padding:24px 28px; border-bottom: 1px solid var(--border);">
       <div class="res-stat">
@@ -251,7 +251,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
       <div class="how-step">
         <div class="how-num">1</div>
         <div class="how-step-title">Upload your PDF</div>
-        <div class="how-step-desc">Drop your PDF or click to choose it from your device. Any size works.</div>
+        <div class="how-step-desc">Drop your PDF or click to choose it from your device. Check the page preview before cropping.</div>
       </div>
       <div class="how-step">
         <div class="how-num">2</div>
@@ -450,7 +450,7 @@ function showResultPanel(bytes) {
 
   document.getElementById('resultPanel').classList.add('active');
   document.getElementById('resultPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  showToast(`✅ Compressed! ${pct}% smaller`, 'success');
+  showToast(`Compressed! ${pct}% smaller`, 'success');
 }
 
 function downloadResult() {

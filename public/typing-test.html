@@ -207,7 +207,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   
   <div class="main-tabs fade-up">
     <button class="m-tab-btn active" id="btnModeSpell" onclick="switchMode('spell')">Spell Memorizer (1 Min)</button>
-    <button class="m-tab-btn" id="btnModeType" onclick="switchMode('type')">⏱3-Min Typing Tester</button>
+    <button class="m-tab-btn" id="btnModeType" onclick="switchMode('type')">Typing test (3 min)</button>
   </div>
 
   <div class="workspace fade-up">
@@ -512,7 +512,7 @@ function endGame() {
   document.getElementById('finalAccuracy').innerText = accuracyDisplay.innerText + '%';
   document.getElementById('finalErrors').innerText = errors;
   
-  document.getElementById('resTitle').innerText = currentMode === 'spell' ? "Spelling Test Complete! 🧠" : "Typing Test Complete! ⏱️";
+  document.getElementById('resTitle').innerText = currentMode === 'spell' ? "Spelling Test Complete!" : "Typing Test Complete! ⏱️";
 
   let breakdownHTML = '';
   wordHistory.forEach(item => {

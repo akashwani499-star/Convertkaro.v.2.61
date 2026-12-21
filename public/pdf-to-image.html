@@ -394,7 +394,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="result-header">
       <div class="result-title" id="resultTitle">Conversion complete!</div>
       <button type="button" class="btn-dl-all" onclick="downloadAll()">
-        ⬇ Download All (ZIP)
+        Download All (ZIP)
       </button>
     </div>
     <div class="results-grid" id="resultsGrid"></div>
@@ -849,14 +849,14 @@ function showResults() {
         <div class="rc-name">${r.name}</div>
         <div class="rc-meta">${formatSize(r.blob.size)}</div>
       </div>
-      <button class="rc-btn" onclick="downloadSingle(${i})">⬇ Download</button>
+      <button class="rc-btn" onclick="downloadSingle(${i})">Download</button>
     `;
     grid.appendChild(card);
   });
-  document.getElementById('resultTitle').textContent = '✅ ' + results.length + ' image' + (results.length!==1?'s':'') + ' ready!';
+  document.getElementById('resultTitle').textContent = '' + results.length + ' image' + (results.length!==1?'s':'') + ' ready!';
   document.getElementById('resultPanel').classList.add('active');
   document.getElementById('resultPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  showToast('✅ ' + results.length + ' images converted & ZIP downloaded!', 'success');
+  showToast('' + results.length + ' images converted & ZIP downloaded!', 'success');
 }
 
 function resetTool() {
