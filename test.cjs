@@ -8,6 +8,17 @@ async function fixture(){
  }
  return doc.save();
 }
+test('sample and two-up printing preserve odd last page',async()=>{
+ const input=await lib.PDFDocument.load(await require('./public/engine.js').demoPdf(lib));
+ assert.equal(input.getPageCount(),3);
+ input.getPage(1).setRotation(lib.degrees(90));
+ const result=await lib.PDFDocument.load(await transform(lib,input,'sheets',{}));
+ assert.equal(result.getPageCount(),2);
+ for(const p of result.getPages()){
+  assert.equal(p.getWidth(),841.89);
+  assert.ok(p.node.Contents());
+ }
+});
 test('ranges',()=>{
  assert.deepEqual(selection('3-1,2',3),[2,1,0,1]);
  for(const bad of ['','4','0','1,','-1','a','2.3','1-600'])assert.throws(()=>selection(bad,3));

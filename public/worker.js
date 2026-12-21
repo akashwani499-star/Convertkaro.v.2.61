@@ -2,7 +2,7 @@ importScripts('pdf-lib.min.js','engine.js');
 let data;
 onmessage=async({data:msg})=>{
  try{
-  if(msg.file)data=new Uint8Array(await msg.file.arrayBuffer());
+  if(msg.file)data=msg.file.demo?await demoPdf(PDFLib):new Uint8Array(await msg.file.arrayBuffer());
   const doc=await PDFLib.PDFDocument.load(data,{updateMetadata:false});
   const count=doc.getPageCount();
   if(!count||count>500)throw Error('Use a PDF with 1 to 500 pages.');

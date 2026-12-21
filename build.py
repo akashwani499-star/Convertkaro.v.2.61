@@ -16,6 +16,7 @@ extract|Extract pages|Keep only the pages you need.|Pages|M14 4H4v16h10M9 12h12m
 reverse|Reverse PDF|Flip the page order from last to first.|Pages|M3 7h17l-4-4M21 17H4l4 4
 blank|Insert blank page|Add space for a note or cover sheet.|Pages|M4 2h11l5 5v15H4zM12 9v8m-4-4h8
 resize|Resize PDF|Fit pages to A4, A5 or US Letter.|Pages|M4 5h12v16H4zM9 16 21 4M14 4h7v7
+sheets|Two pages per sheet|Print pairs of pages on landscape A4.|Pages|M2 5h20v14H2zM12 5v14M6 10h2m8 0h2M6 14h2m8 0h2
 alternate|Odd or even pages|Separate sheets for manual printing.|Pages|M3 4h7v16H3zM14 4h7v16h-7zM6 8h1m10 0h1
 image-to-pdf|Image to PDF|Combine JPG and PNG photos into a PDF.|Images|M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15 8h.1
 pdf-to-image|PDF to image|Save PDF pages as JPG or PNG.|Images|M4 3h13v12H4zM7 21h14V7M4 13l5-5 6 6
@@ -41,15 +42,15 @@ for line in items:
  url=slug if '.' in slug else slug+'.html'
  if group=='Pages':
   page(slug,title,desc,f"""<section class="desk" data-mode="{slug}"><small>PDF TOOLS &nbsp; / &nbsp; ON THIS DEVICE</small><h1>{title}</h1><p>{desc} Your PDF stays in this browser.</p>
-  <form><label class="drop" id="drop"><strong>Choose a PDF</strong> or drop it here<input id="file" type="file" accept=".pdf,application/pdf"></label><p id="info">Up to 50 MB and 500 pages. Use an unlocked copy.</p>
+  <form><label class="drop" id="drop"><strong>Choose a PDF</strong> or drop it here<input id="file" type="file" accept=".pdf,application/pdf"></label><p id="info">Up to 50 MB and 500 pages. Use an unlocked copy.</p><button type="button" id="demo">Try a sample PDF</button>
   <fieldset hidden><div id="options"></div><button class="primary" type="submit">Create PDF</button> <button id="clear" type="button">Start over</button></fieldset>
-  <p role="status" id="status"></p><a hidden id="download" class="primary">Download PDF ↓</a></form>
+  <p role="status" id="status"></p><a hidden id="download" class="primary">Download PDF ↓</a><div hidden id="feedback"><p>Did this work for you?</p><a href="mailto:support@convertkaro.in?subject={slug}%20worked">Yes, it worked ↗</a> · <a href="mailto:support@convertkaro.in?subject={slug}%20issue&amp;body=Expected%20result%3A%20%0AActual%20result%3A%20%0ADevice%3A%20">Report a problem ↗</a><p>Opens your email app. Leave out files and personal details.</p></div></form>
   <details><summary>Before you edit</summary>Use a copy. Editing can invalidate signatures. Forms, bookmarks and links may change. Check your result before submitting it.</details>
   <p><a href="mailto:support@convertkaro.in?subject=Feedback%20on%20{slug}">Give feedback ↗</a> · Please leave out personal details and files.</p></section>""",'desk')
  if not url.startswith('https'):urls.append(quote(url))
  cards+=f'<a class="card {group}" data-group="{group}" href="{url}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg><strong>{title}</strong><span>{desc}</span></a>\n'
 page('index','Free PDF and image tools','Merge, compress, rotate and organise PDFs. Resize photos and signatures for online forms.',"""<section class="hero"><small>TEST SITE &nbsp; / &nbsp; USE SAMPLE FILES ONLY</small><h1>Get your files <em>ready.</em></h1><p>Edit PDFs, resize photos and prepare documents for online forms.</p><label class="find"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" aria-label="Search tools" placeholder="Search for a tool, e.g. compress PDF"><kbd>/</kbd></label></section>
-<section id="tools"><div class="tabs">"""+''.join(f'<button aria-pressed="{str(i==0).lower()}">{t}</button>' for i,t in enumerate(['All tools','PDF','Pages','Images','Utilities']))+"""<output></output></div><div class="grid">"""+cards+"""</div><p id="empty" hidden>No matches. <button>Clear search</button></p></section><section id="how"><h2>Where do my files go?</h2>All nine tools under Pages run in your browser. Protect and Unlock send the PDF and password to our server. Links marked ↗ open another site. Review the result before sharing.</section>""",'home')
+<section id="tools"><div class="tabs">"""+''.join(f'<button aria-pressed="{str(i==0).lower()}">{t}</button>' for i,t in enumerate(['All tools','PDF','Pages','Images','Utilities']))+"""<output></output></div><div class="grid">"""+cards+"""</div><p id="empty" hidden>No matches. <button>Clear search</button></p></section><section id="how"><h2>Where do my files go?</h2>All ten tools under Pages run in your browser. Protect and Unlock send the PDF and password to our server. Links marked ↗ open another site. Review the result before sharing.</section>""",'home')
 (root/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 for file in root.glob('*.ht*'):
  for link in re.findall(r'(?:href|src)="([^"#?:]+)(?:#.*?)?"',file.read_text('utf8')):

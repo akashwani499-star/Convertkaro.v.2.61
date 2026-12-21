@@ -3,11 +3,11 @@ let worker,url,timer;
 const message=s=>el('status').textContent=s;
 function discard(){
  if(url)URL.revokeObjectURL(url);
- url=null;el('download').hidden=true;message('');
+ url=null;el('download').hidden=true;el('feedback').hidden=true;message('');
 }
 function reset(){
  clearTimeout(timer);worker?.terminate();discard();fields.hidden=true;fields.disabled=false;
- el('file').value='';el('info').textContent='Up to 50 MB and 500 pages. Use an unlocked copy.';
+ el('demo').hidden=false;el('file').value='';el('info').textContent='Up to 50 MB and 500 pages. Use an unlocked copy.';
 }
 function configure(count){
  const select=(name,label,choices)=>'<label>'+label+'<select name="'+name+'">'+choices.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>';
@@ -19,6 +19,7 @@ function configure(count){
  if(mode==='blank')html='<label>Insert after page (0 for a cover)<input required name="after" type="number" min="0" max="'+count+'" value="'+count+'"></label>';
  if(mode==='alternate')html=select('parity','Keep',[[0,'Odd pages'],[1,'Even pages']]);
  if(mode==='number')html=select('position','Page number position',[['bottom','Bottom centre'],['top','Top centre']]);
+ if(mode==='sheets')html='<p>Pairs run left to right. An odd final page sits on the left. Interactive fields and annotations are omitted.</p>';
  if(mode==='resize')html=select('size','Paper size · preserves orientation',[['A4','A4'],['A5','A5'],['Letter','US Letter']])+'<p>Only printed page content is kept. Annotations and interactive fields may disappear.</p>';
  el('options').innerHTML=html;fields.hidden=false;
 }
@@ -34,14 +35,17 @@ function openFile(file){
   clearTimeout(timer);fields.disabled=false;message('');
   if(data.error)return message(data.error);
   if(data.count){
-   el('info').textContent=file.name+' · '+data.count+' pages';configure(data.count);return;
+   el('info').textContent=file.name+' · '+data.count+' pages';configure(data.count);el('demo').hidden=true;
+   if(file.demo&&fields.elements.pages)fields.elements.pages.value=({remove:'2',rotate:'2',extract:'1,3',organize:'3,1,2'})[mode];
+   return;
   }
   const link=el('download');
   url=URL.createObjectURL(new Blob([data.bytes],{type:'application/pdf'}));
-  link.href=url;link.download=file.name.slice(0,-4)+'-'+mode+'.pdf';link.hidden=false;message('Your PDF is ready.');link.focus();
+  link.href=url;link.download=file.name.slice(0,-4)+'-'+mode+'.pdf';link.hidden=false;el('feedback').hidden=false;message('Your PDF is ready.');link.focus();
  };
  watch();worker.postMessage({file});
 }
+el('demo').onclick=()=>openFile({demo:true,name:'ConvertKaro-sample.pdf',size:1});
 el('clear').onclick=reset;
 el('file').onchange=e=>openFile(e.target.files[0]);
 el('drop').ondragover=e=>e.preventDefault();

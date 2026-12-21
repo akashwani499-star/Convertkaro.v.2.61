@@ -47,6 +47,22 @@ async function transform(lib,doc,mode,opt){
    p.drawText(text,{x:x+dx,y:y+dy,rotate:degrees(angle),size:11,font});
   }break;
  }
+ case 'sheets':{
+  out=await PDFDocument.create();
+  let sheet;
+  for(const i of all){
+   if(i%2===0)sheet=out.addPage([841.89,595.28]);
+   const p=doc.getPage(i);
+   if(!p.node.Contents())continue;
+   const {x,y,width:w,height:h}=p.getCropBox();
+   const page=await out.embedPage(p,{left:x,bottom:y,right:x+w,top:y+h});
+   const angle=((p.getRotation().angle%360)+360)%360;
+   const factor=Math.min(390/(angle%180?h:w),565/(angle%180?w:h));
+   const a=w*factor,b=h*factor;
+   const [dx,dy]=({0:[-a,-b],90:[-b,a],180:[a,b],270:[b,-a]})[angle];
+   sheet.drawPage(page,{x:210.4725+420.945*(i%2)+dx/2,y:297.64+dy/2,width:a,height:b,rotate:degrees(-angle)});
+  }break;
+ }
  case 'resize':{
   out=await PDFDocument.create();
   for(const p of doc.getPages()){
@@ -69,4 +85,18 @@ async function transform(lib,doc,mode,opt){
  }
  return out.save();
 }
-if(typeof module!=='undefined')module.exports={selection,transform};
+async function demoPdf(lib){
+ const doc=await lib.PDFDocument.create();
+ const bold=await doc.embedFont(lib.StandardFonts.HelveticaBold);
+ for(let n=1;n<=3;n++){
+  const p=doc.addPage([420,594]);
+  const color=[lib.rgb(.81,.16,.13),lib.rgb(.24,.28,.72),lib.rgb(0,.42,.34)][n-1];
+  p.drawRectangle({x:30,y:506,width:360,height:4,color});
+  p.drawText('ConvertKaro    /    SAMPLE DOCUMENT',{x:30,y:528,size:13,font:bold,color});
+  p.drawText('0'+n,{x:30,y:255,size:152,font:bold,color});
+  p.drawText('Original page '+n+' of 3',{x:34,y:200,size:22,font:bold});
+  p.drawText('Use this number to check your result.',{x:34,y:165,size:15});
+ }
+ return doc.save();
+}
+if(typeof module!=='undefined')module.exports={selection,transform,demoPdf};
