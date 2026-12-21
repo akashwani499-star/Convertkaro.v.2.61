@@ -181,6 +181,12 @@ await test('compression modes, text, links and exact original fallback',async()=
   const file=page.locator('#fileInput'),mode=page.locator('#compressionMode');
   const output=page.locator('#saveResult');
   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.locator('#samplePdf').click();
+  await mode.waitFor();await fit();
+  await page.locator('#compressBtn').click();
+  await output.waitFor();await fit();
+  assert.equal(await output.innerText(),'Download PDF');
+  await page.getByText('Compress another PDF').click();
   await file.setInputFiles({...sample,buffer:Buffer.from('invalid')});
   await page.getByText(/Cannot read this PDF/).waitFor();
   const jpg=await page.evaluate(()=>{
@@ -245,6 +251,9 @@ await test('compression modes, text, links and exact original fallback',async()=
   await open('protect-pdf.html');await page.locator('#pdfInput').setInputFiles(sample);await page.locator('#pdfPassword').fill('sample-123');
   const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#btnProtect').last().click()]);
   const buffer=fs.readFileSync(await file.path());
+  await open('compress-pdf.html');
+  await page.locator('#fileInput').setInputFiles({...sample,buffer});
+  await page.getByText(/Password-protected PDF/).waitFor();
   await open('unlock-pdf.html');await page.locator('#fileInput').setInputFiles({...sample,buffer});await page.locator('#passInput').fill('sample-123');
   const [back]=await Promise.all([page.waitForEvent('download'),page.locator('#unlockBtn').click()]);
   assert.equal((await PDFDocument.load(fs.readFileSync(await back.path()))).getPageCount(),3);

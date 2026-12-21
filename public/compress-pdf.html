@@ -77,6 +77,10 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   .result-body { flex-direction: column; gap: 16px; }
   footer { flex-direction: column; gap: 12px; text-align: center; }
 }
+#samplePdf { display:block; min-height:44px; margin:12px auto }
+#qualityControls .q-desc,.slider-labels,#resultPanel .res-label { font-size:14px; line-height:1.45; text-transform:none; letter-spacing:normal }
+.slider-labels { gap:10px }
+.slider-thumb-track { min-height:32px; margin-top:-29px }
 #settings { min-width:0; border:0; margin:0 }
 #settings label { display:block; font-size:16px; font-weight:600 }
 #compressionMode { display:block; width:100%; max-width:460px; min-height:44px; margin:8px 0; padding:8px; font-size:16px; border-radius:8px; background:var(--white); border:1px solid var(--border); color:var(--ink) }
@@ -142,6 +146,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
     <div class="uz-title">Drop your PDF here</div>
     <div class="uz-sub">or click the button to choose a file</div>
     <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose PDF File</label>
+    <button id="samplePdf" type="button" class="btn-ghost">Try a sample PDF</button>
     <div class="uz-privacy">Up to 50 MB and 500 pages. Use an unsigned, unlocked copy.</div>
   </div>
 

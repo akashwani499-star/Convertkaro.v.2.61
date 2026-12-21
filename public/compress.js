@@ -16,6 +16,7 @@ function working(value){
   byId('settings').disabled=value;
   byId('compressBtn').disabled=value;
   byId('stopJob').hidden=!value;
+  if(value)byId('stopJob').focus();
   byId('compressAction').hidden=value;
   byId('toolPanel').setAttribute('aria-busy',String(value));
 }
@@ -53,7 +54,7 @@ function setQuality(name){
 function onSliderChange(value){
   clearResult();message('');
   byId('sliderVal').textContent=value+'%';
-  byId('sliderFill').style.width=value+'%';
+  byId('sliderFill').style.width=(value-slider.min)/(slider.max-slider.min)*100+'%';
   for(const btn of document.querySelectorAll('[data-quality]')){
     const active=presets[btn.dataset.quality]===Number(value);
     btn.classList.toggle('active',active);
@@ -79,6 +80,7 @@ function run(file,method){
   const fail=reason=>{
     if(id!==revision)return;
     stop();message(reason);
+    (source?byId('compressBtn'):zone.querySelector('label')).focus();
   };
   if(method==='flat'){
     flatten(file,quality,id).then(bytes=>{
@@ -155,3 +157,36 @@ async function flatten(file,quality,id){
   message('Saving PDF…');
   return out.save();
 }
+
+// Generate a self-contained sample with real text and a chart, entirely offline.
+byId('samplePdf').onclick=async()=>{
+  resetTool();
+  const id=revision;
+  working(true);message('Preparing a sample PDF…');
+  try{
+    const doc=await PDFLib.PDFDocument.create(),page=doc.addPage([595,842]);
+    const canvas=document.createElement('canvas');
+    canvas.width=1400;canvas.height=850;
+    const ctx=canvas.getContext('2d');
+    const color=getComputedStyle(document.body);
+    ctx.fillStyle=color.getPropertyValue('--white');ctx.fillRect(0,0,1400,850);
+    ctx.fillStyle=color.getPropertyValue('--ink');ctx.font='32px sans-serif';
+    ctx.fillText('Monthly print volume  /  sample data',64,66);
+    const values=[22,34,29,45,37,52,44,49,35,47,55,58];
+    values.forEach((v,i)=>{
+      const x=64+i*107;
+      ctx.fillStyle=color.getPropertyValue('--red');ctx.fillRect(x,740-v*10,72,v*10);
+      ctx.fillStyle=color.getPropertyValue('--ink');ctx.fillText(String(v),x+12,724-v*10);
+      ctx.fillText(String(i+1),x+15,793);
+    });
+    const image=await doc.embedJpg(canvas.toDataURL('image/jpeg',1));
+    if(id!==revision)return;
+    page.drawText('ConvertKaro  /  Print report',{size:24,x:46,y:760});
+    page.drawText('Sample document. Try selecting this sentence in the preview.',{size:14,x:46,y:710});
+    page.drawImage(image,{x:46,y:340,width:500,height:304});
+    const bytes=await doc.save({useObjectStreams:false});
+    if(id===revision)handleFile(new File([bytes],'ConvertKaro-report.pdf',{type:'application/pdf'}));
+  }catch{
+    if(id===revision){stop();message('Sample unavailable. Reload or choose a PDF.')}
+  }
+};
