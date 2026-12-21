@@ -23,6 +23,9 @@ const fail=(label,error)=>{const text=label+' '+String(error).slice(0,240);conso
  for(const route of routes){
   try{
    await open(route);
+   if(route==='typing-test.html'){
+    await page.evaluate(()=>document.querySelector('#displayBox').textContent=spellDictionary.reduce((a,b)=>a.length>=b.length?a:b));
+   }
    for(const width of widths){
     await page.setViewportSize({width,height:900});
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
@@ -40,6 +43,8 @@ const fail=(label,error)=>{const text=label+' '+String(error).slice(0,240);conso
      if(document.querySelectorAll('h1').length!==1||!$('main')||!$('footer')||!$('title')||!$('meta[name=description]'))errors.push('structure');
      if(getComputedStyle(header).position!=='sticky')errors.push('position');
      if([...document.querySelectorAll('input,textarea,select')].some(x=>!x.labels?.length&&!x.getAttribute('aria-label')&&!x.title))errors.push('unlabelled input');
+     const prompt=$('#displayBox.display-single');
+     if(prompt&&prompt.scrollWidth>prompt.clientWidth+1)errors.push('spelling prompt');
      const nav=performance.getEntriesByType('navigation')[0];
      return {width:innerWidth,errors,dcl:Math.round(nav.domContentLoadedEventEnd),body:getComputedStyle(document.body).backgroundColor};
     });

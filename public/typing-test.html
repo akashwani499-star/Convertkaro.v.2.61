@@ -177,6 +177,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   .tools-mini-grid { grid-template-columns:repeat(2,1fr); }
   .footer-container { flex-direction:column; gap:8px; text-align:center; }
 }
+/* Fit a 13-letter spelling prompt without splitting it on narrow phones. */
+.legacy .workspace { container-type:inline-size }
+.legacy .display-single { font-size:clamp(18px,10cqi,42px); padding-inline:4px; letter-spacing:normal; overflow-wrap:anywhere; min-height:112px; height:auto; line-height:1.35 }
+.legacy .res-word, .legacy .display-para .word { max-width:calc(100% - 12px); overflow-wrap:anywhere }
 </style>
 <link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
 <body class="legacy">
