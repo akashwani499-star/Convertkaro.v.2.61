@@ -109,6 +109,8 @@ const fail=(label,error)=>{const text=label+' '+String(error).slice(0,240);conso
  await test('search filters navigation',async()=>{
   await open('index.html');await page.keyboard.press('/');
   assert.ok(await page.locator('#search').evaluate(e=>e===document.activeElement));
+  assert.match(await page.locator('a.card').filter({hasText:'Hindi font converter'}).innerText(),/Kruti Dev/);
+  assert.match(await page.locator('a.card').filter({hasText:'Typing test'}).innerText(),/typing speed/);
   await page.locator('#search').fill('no-such-tool');
   await page.locator('#empty button').click();
   assert.equal(await page.locator('.card:visible').count(),29);

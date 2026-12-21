@@ -28,8 +28,8 @@ protect-pdf|Protect PDF|Add a password using our server.|PDF|lock-keyhole
 unlock-pdf|Unlock PDF|Use your password on our server.|PDF|lock-keyhole-open
 age-calculator|Age calculator|Get your exact age on a cut-off date.|Utilities|calendar-days
 qr-generator|QR generator|Turn a link or text into a QR code.|Utilities|qr-code
-typing-test|Typing test|Convert Unicode to Kruti Dev or 4CGandhi.|Utilities|keyboard
-unicode convertor.htm|Hindi font converter|Build a résumé on the ConvertKaro CV site.|Documents|languages
+typing-test|Typing test|Practise spelling and measure your typing speed.|Utilities|keyboard
+unicode convertor.htm|Hindi font converter|Convert Unicode to Kruti Dev or 4CGandhi.|Documents|languages
 word-to-pdf|Word to PDF|Save the text of a DOCX file as a PDF.|Documents|file-text
 Extract Text _OCR.HTML|Extract Text from Images|Read Hindi or English text with OCR.|Images|scan-text
 text-tools|Case Converter & Counter|Change letter case and count words.|Documents|case-sensitive
