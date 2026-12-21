@@ -8,7 +8,7 @@ items="""merge-pdf|Merge PDF|Combine files in the order you choose.|PDF|M4 3v5l8
 split-pdf|Split PDF|Save page ranges as separate files.|PDF|M12 21v-9L4 5m8 7 8-7M4 10V4h6m4 0h6v6
 compress-pdf|Compress PDF|Reduce size by adjusting image quality.|PDF|M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6M3 3l6 6m6 0 6-6M3 21l6-6m6 0 6 6
 compress-image|Resize image|Fit a photo or signature to a KB limit.|Images|M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M16 7h.1
-organize|Organize PDF|Reorder or repeat pages in a new PDF.|Pages|M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17h7m-3-3 3 3-3 3
+organize|Organize PDF|Preview, drag and reorder pages.|Pages|M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17h7m-3-3 3 3-3 3
 rotate|Rotate PDF|Turn all pages or just a selection.|Pages|M4 10a8 8 0 1 1 2 8M4 4v6h6
 remove|Remove pages|Delete unwanted pages by range.|Pages|M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7
 number|Add page numbers|Number pages at the top or bottom.|Pages|M10 3 7 21m10-18-3 18M4 9h17M3 15h17
@@ -34,7 +34,8 @@ nav="""<header><div class="wrap"><a class="brand" href="index.html"><svg width="
 foot="""<footer class="wrap" id="about">© ConvertKaro.in <a href="https://notice-desk.onrender.com">Notice Desk ↗</a> <a href="mailto:support@convertkaro.in">support@convertkaro.in</a></footer>"""
 def page(slug,title,desc,body,script):
  url='https://convertkaro.in/'+('' if slug=='index' else slug+'.html')
- (root/(slug+'.html')).write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | ConvertKaro</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="desk.css"><script src="{script}.js" defer></script></head><body>{nav}<main class="wrap">{body}</main>{foot}</body></html>""",encoding="utf8")
+ extras=''.join(f'<script defer src="{name}.js"></script>' for name in ['pdf-lib.min','engine','organizer']) if slug=='organize' else ''
+ (root/(slug+'.html')).write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | ConvertKaro</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="desk.css">{extras}<script src="{script}.js" defer></script></head><body>{nav}<main class="wrap">{body}</main>{foot}</body></html>""",encoding="utf8")
 cards=''
 urls=['','about.html']
 for line in items:

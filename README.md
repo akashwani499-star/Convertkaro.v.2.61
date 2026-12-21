@@ -4,7 +4,7 @@ Isolated staging build. Use synthetic documents and disposable passwords only. A
 
 ## Run
 
-Use Node 24 and qpdf. Run `npm ci --prefix api --ignore-scripts`, then `node api/server.js`. Open http://localhost:3000. Set QPDF_PATH if qpdf is outside PATH. Run `python build.py` to regenerate the home and page tools. All generated files are included.
+Use Node 24 and qpdf. Run `npm ci --prefix api --ignore-scripts`, then `node api/server.js`. Open http://localhost:3000. Set QPDF_PATH if qpdf is outside PATH. Run `python build.py` to regenerate the home and page tools. Generated HTML is included. Build the Docker image to include the local PDF.js 5.4.624 thumbnail renderer. Starting Node alone leaves numbered tiles as a fallback.
 
 ## Verify
 
