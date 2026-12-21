@@ -24,7 +24,19 @@ async function jpeg(stream,quality){
 }
 
 async function optimize(file,mode,quality){
-  const pdf=await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false,throwOnInvalidObject:true});
+  const data=await file.arrayBuffer();
+  let pdf;
+  try{
+    pdf=await PDFDocument.load(data,{updateMetadata:false,throwOnInvalidObject:true});
+  }catch(error){
+    // Encrypted object streams can fail strict parsing before the trailer is read.
+    // Only use the second pass to classify errors. Never save a repaired parse.
+    if(mode==='inspect' && /invalid object/i.test(error.message)){
+      try{await PDFDocument.load(data,{updateMetadata:false})}
+      catch(reason){if(/encrypted/i.test(reason.message))throw reason}
+    }
+    throw error;
+  }
   const count=pdf.getPageCount();
   if(count<1||count>500)throw Error('Choose a PDF with 1 to 500 pages.');
   const objects=pdf.context.enumerateIndirectObjects();
