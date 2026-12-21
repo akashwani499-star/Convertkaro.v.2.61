@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Extract Text from Image (OCR) — Convertkaro.in</title>
-<meta name="description" content="Free online OCR tool to extract text from images in English and Hindi. 100% private, works in your browser.">
+<title>Extract Text from Images | ConvertKaro</title>
+<meta name="description" content="Read Hindi or English text with OCR.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <style>
@@ -123,45 +123,42 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
   .breadcrumb, .page-hero, .main { padding-left:20px; padding-right:20px; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/webp" onchange="handleFile(this.files[0])">
+<input aria-label="Choose a file" type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/webp" onchange="handleFile(this.files[0])">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-  <li><a href="index.html#tools">Tools</a></li>
-  <li><a href="index.html#how">How it works</a></li> <li><a href="index.html#about">About</a></li>
-</ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer;">Upload Image</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer;">Upload Image</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Extract Text (OCR)</strong>
 </div>
 
 <div class="page-hero">
-  <div class="tool-icon-big">👁️</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#scan-text"/></svg></div>
   <div>
-    <h1 class="page-title">Extract Text <span class="serif">from Images</span></h1>
-    <p class="page-sub">Convert pictures of text into editable text formats. Supports English & Hindi. 100% private.</p>
+    <h1 class="page-title">Extract Text from Images</h1>
+    <p class="page-sub">Recognize English or Hindi text in an image. Check the text before copying it.</p>
   </div>
 </div>
 
 <div class="main">
 
   <div class="upload-zone" id="uploadZone">
-    <div class="uz-icon">📸</div>
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your image here</div>
     <div class="uz-sub">Supports JPG, PNG, WEBP</div>
-    <label for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose Image</label>
-    <div class="uz-note">🔒 Powered by browser OCR — your image is never uploaded to any server</div>
+    <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose Image</label>
+    <div class="uz-note">Powered by browser OCR — your image is never uploaded to any server</div>
   </div>
 
   <div class="ocr-workspace" id="ocrWorkspace">
@@ -169,14 +166,14 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">Image Setup</div>
-        <button class="btn-action" style="padding:4px 8px; font-size:12px;" onclick="resetTool()">✕ Change</button>
+        <button class="btn-action" style="padding:4px 8px; font-size:12px;" onclick="resetTool()">Change</button>
       </div>
       <div class="preview-area">
         <img src="" id="imagePreview" class="img-preview" alt="Preview">
         
         <div class="lang-select-wrap">
           <label class="lang-label">Text Language</label>
-          <select id="langSelect" class="lang-select">
+          <select aria-label="Recognition language" id="langSelect" class="lang-select">
             <option value="eng">English Only</option>
             <option value="hin">Hindi (हिंदी) Only</option>
             <option value="eng+hin" selected>English + Hindi Mixed</option>
@@ -184,7 +181,7 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
         </div>
 
         <button class="btn-extract" id="startBtn" onclick="doOCR()">
-          ✨ Extract Text Now
+          Extract Text Now
         </button>
       </div>
     </div>
@@ -194,9 +191,9 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
         <div class="panel-title">Extracted Text</div>
       </div>
       <div class="text-area-wrap">
-        <textarea id="resultText" class="result-text" placeholder="Your extracted text will appear here... you can edit it directly." disabled></textarea>
+        <textarea aria-label="Recognized text" id="resultText" class="result-text" placeholder="Your extracted text will appear here... you can edit it directly." disabled></textarea>
         
-        <div class="progress-overlay" id="progressOverlay">
+        <div class="progress-overlay" id="progressOverlay" role="status" aria-atomic="true">
           <div class="prog-title" id="progTitle">Analyzing Image...</div>
           <div class="prog-status" id="progStatus">Downloading language data (First time only)</div>
           <div class="line-loader">
@@ -207,7 +204,7 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
       
       <div class="action-bar">
         <button class="btn-action primary" id="copyBtn" onclick="copyText()" disabled>
-          📋 Copy to Clipboard
+          Copy to Clipboard
         </button>
         <button class="btn-action" id="downloadBtn" onclick="downloadText()" disabled>
           ⬇ Save as .txt
@@ -219,10 +216,11 @@ input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointe
 
 </div>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 let currentFile = null;

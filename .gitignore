@@ -3,3 +3,6 @@ node_modules/
 *.zip
 __pycache__/
 *.pdf
+
+__pycache__/
+qa-results/

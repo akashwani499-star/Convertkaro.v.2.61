@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Typing & Spelling Master — Convertkaro.in</title>
-<meta name="description" content="Improve your typing speed and memorize spellings for competitive exams. 3-Minute Typing Tests and Single Word modes.">
+<title>Spelling & Typing Master | ConvertKaro</title>
+<meta name="description" content="Convert Unicode to Kruti Dev or 4CGandhi.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
 
 <style>
 /* ── BASIC SETUP ── */
@@ -178,33 +178,27 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   .footer-container { flex-direction:column; gap:8px; text-align:center; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-  <div class="nav-container">
-    <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
       <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
       <div class="logo-name">Convertkaro<span>.in</span></div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html#tools">Tools</a></li>
-      <li><a href="index.html#how">How it works</a></li> 
-      <li><a href="index.html#about">About</a></li>
-    </ul>
-    <a href="#" class="nav-cta" onclick="initGame(); return false;">Start Test</a>
-  </div>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><a href="#" class="nav-cta" onclick="initGame(); return false;">Start Test</a></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a> › <a href="index.html#tools">All Tools</a> › <strong>Typing Master</strong>
 </div>
 
 <div class="page-hero fade-up">
-  <div class="tool-icon-big">⌨️</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#keyboard"/></svg></div>
   <div>
-    <div class="student-badge-hero">👨‍🎓 Skill Builder</div>
-    <h1 class="page-title">Spelling & Typing <span class="serif">Master</span></h1>
+    <div class="student-badge-hero">Skill Builder</div>
+    <h1 class="page-title">Spelling & Typing Master</h1>
     <p class="page-sub">Memorize difficult spellings or take a full 3-minute professional typing test.</p>
   </div>
 </div>
@@ -212,8 +206,8 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 <div class="main">
   
   <div class="main-tabs fade-up">
-    <button class="m-tab-btn active" id="btnModeSpell" onclick="switchMode('spell')">🧠 Spell Memorizer (1 Min)</button>
-    <button class="m-tab-btn" id="btnModeType" onclick="switchMode('type')">⏱️ 3-Min Typing Tester</button>
+    <button class="m-tab-btn active" id="btnModeSpell" onclick="switchMode('spell')">Spell Memorizer (1 Min)</button>
+    <button class="m-tab-btn" id="btnModeType" onclick="switchMode('type')">⏱3-Min Typing Tester</button>
   </div>
 
   <div class="workspace fade-up">
@@ -239,7 +233,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="display-box display-single" id="displayBox"></div>
 
     <div class="input-area">
-      <input type="text" id="typeInput" class="typing-input" placeholder="Type here and press Space..." autocomplete="off" spellcheck="false">
+      <input aria-label="Typing practice" type="text" id="typeInput" class="typing-input" placeholder="Type here and press Space..." autocomplete="off" spellcheck="false">
       <button class="btn-restart" onclick="initGame()" title="Restart Test">↻</button>
     </div>
   </div>
@@ -247,10 +241,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   <div class="other-tools fade-up">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -277,17 +271,16 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </div>
 
-<footer>
-  <div class="footer-container">
-    <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-    <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  </div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <div class="result-overlay" id="resultModal">
   <div class="result-card">
     <div class="result-header">
-      <h2 id="resTitle">Test Complete! 🏆</h2>
+      <h2 id="resTitle">Test Complete! </h2>
       <div class="score-grid">
         <div class="score-item">
           <div class="score-val" id="finalWPM">0</div>

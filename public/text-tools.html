@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Text Case Converter & Word Counter — Convertkaro.in</title>
-<meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case. Includes live word and character counter.">
+<title>Case Converter & Counter | ConvertKaro</title>
+<meta name="description" content="Change letter case and count words.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <style>
 /* ── BASIC SETUP ── */
@@ -57,27 +57,25 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; height:68px; display:
 
 @media(max-width:768px){ nav { padding:0 20px;} .nav-links{display:none;} .main{padding:0 20px 80px;} .stats-bar {flex-wrap:wrap;} .stat-box {flex-grow:1;} }
 </style>
-</head>
-<body>
-<div class="toast" id="toast"></div>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
- <ul class="nav-links">
-  <li><a href="index.html#tools">Tools</a></li>
-  <li><a href="index.html#how">How it works</a></li> <li><a href="index.html#about">About</a></li>
-</ul>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb"><a href="index.html">Home</a> › <strong>Text Tools</strong></div>
 
 <div class="page-hero">
-  <div class="tool-icon-big">📝</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#case-sensitive"/></svg></div>
   <div>
-    <h1 class="page-title">Case Converter <span class="serif">& Counter</span></h1>
+    <h1 class="page-title">Case Converter & Counter</h1>
     <p class="page-sub">Easily format text to uppercase, lowercase, or Title Case and count your words.</p>
   </div>
 </div>
@@ -100,7 +98,7 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; height:68px; display:
   </div>
 
   <div class="editor-panel">
-    <textarea class="text-area" id="mainText" placeholder="Paste or type your text here..." oninput="analyzeText()"></textarea>
+    <textarea aria-label="Text to convert" class="text-area" id="mainText" placeholder="Paste or type your text here..." oninput="analyzeText()"></textarea>
     
     <div class="action-bar">
       <div class="btn-group">
@@ -111,8 +109,8 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; height:68px; display:
       </div>
       
       <div class="btn-group">
-        <button class="btn-clear" onclick="clearText()">✕ Clear</button>
-        <button class="btn-primary" onclick="copyText()">📋 Copy Text</button>
+        <button class="btn-clear" onclick="clearText()">Clear</button>
+        <button class="btn-primary" onclick="copyText()">Copy Text</button>
       </div>
     </div>
   </div>
@@ -178,5 +176,10 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 </script>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 </body>
 </html>

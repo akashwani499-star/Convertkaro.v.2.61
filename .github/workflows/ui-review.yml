@@ -10,20 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Test the production container locally
         run: |
           docker build -t ck-review .
           docker run -d --rm -p 127.0.0.1:3000:3000 --name review ck-review
-          curl --retry 8 --retry-connrefused --fail http://127.0.0.1:3000/healthz
+          curl --retry 8 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:3000/healthz
       - name: Verify responsive layouts and file tasks
         if: ${{ hashFiles('qa/browser.cjs') != '' }}
         run: |
           npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.56.1
           node qa/browser.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: review

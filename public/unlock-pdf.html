@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unlock PDF Free — Convertkaro.in</title>
-<meta name="description" content="Remove password protection from your PDF for free. Works seamlessly with our secure backend.">
+<title>Unlock PDF | ConvertKaro</title>
+<meta name="description" content="Use your password on our server.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <style>
 /* ── UI/UX FRAMEWORK ── */
@@ -155,42 +155,37 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { padding:24px 20px; flex-direction:column-reverse; gap:12px; text-align:center; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<input type="file" id="fileInput" accept=".pdf" onchange="handleFile(this.files[0])">
+<input aria-label="Choose a file" type="file" id="fileInput" accept=".pdf" onchange="handleFile(this.files[0])">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF to Unlock</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF to Unlock</label></nav></div></header>
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Unlock PDF</strong>
 </div>
 
 <header class="page-hero container-1140">
-  <div class="tool-icon-big">🔓</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#lock-keyhole-open"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Unlock PDF <span class="serif">remove passwords</span></h1>
-    <p class="page-sub">Permanently remove passwords from your PDFs. Fast, secure, and works instantly.</p>
+    <h1 class="page-title">Unlock PDF</h1>
+    <p class="page-sub">Enter the current password to save an unlocked copy of your PDF.</p>
   </div>
 </header>
 
-<main class="main-content container-1140">
+<main id="ck-main" tabindex="-1" class="main-content container-1140">
 
-  <label for="fileInput" class="upload-zone" id="uploadZone">
-    <div class="uz-icon">🔒</div>
+  <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="upload-zone" id="uploadZone">
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your locked PDF here</div>
     <div class="uz-sub">or click the button to choose a file</div>
     <div class="uz-btn">Choose File</div>
@@ -204,42 +199,42 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
           <div class="panel-filename" id="panelFilename">document.pdf</div>
           <div class="panel-filemeta" id="panelFilemeta">0 KB</div>
         </div>
-        <span class="badge-locked">🔒 Encrypted</span>
+        <span class="badge-locked">Encrypted</span>
       </div>
-      <button class="btn-remove" onclick="resetTool()">✕ Remove</button>
+      <button class="btn-remove" onclick="resetTool()">Remove</button>
     </div>
 
     <div class="password-section">
-      <div class="pass-icon">🔑</div>
+      <div class="pass-icon"></div>
       <div class="pass-title">File is password protected</div>
       <div class="pass-desc">Please enter the correct password to unlock and remove the encryption permanently.</div>
       
       <div class="pass-field-wrap">
-        <input type="password" class="pass-input" id="passInput" placeholder="Enter password to unlock" oninput="validateInput()">
+        <input aria-label="Current PDF password" type="password" class="pass-input" id="passInput" placeholder="Enter password to unlock" oninput="validateInput()">
         <div id="capsWarning" class="caps-warning">CAPS ON</div>
-        <button class="eye-btn" type="button" onclick="toggleEye('passInput','eyeBtn')" id="eyeBtn">👁</button>
+        <button aria-label="Show password" class="eye-btn" type="button" onclick="toggleEye('passInput','eyeBtn')" id="eyeBtn"></button>
       </div>
       <div class="error-msg" id="passError">Incorrect password. Please try again.</div>
     </div>
 
     <div class="unlock-action" id="unlockAction">
       <button class="btn-unlock" id="unlockBtn" onclick="doUnlock()" disabled>
-        🔓 Unlock & Download PDF
+        Unlock & Download PDF
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="unlock-info" id="unlockInfo">Enter password to enable unlocking</div>
     </div>
   </div>
 
-  <div class="result-panel" id="resultPanel">
+  <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="res-header">
-      <div class="res-title">🔓 PDF unlocked successfully!</div>
+      <div class="res-title">PDF unlocked successfully!</div>
       <button class="btn-success" onclick="downloadResult()">
         ⬇ Download Unlocked PDF
       </button>
     </div>
     <div class="res-body">
-      <div style="font-size:32px;">📄</div>
+      <div style="font-size:32px;"></div>
       <div>
         <div id="resFilename" style="font-weight:800; font-size:16px; color: var(--ink);">document_unlocked.pdf</div>
         <div id="resFilemeta" style="font-size:12px; color:var(--ink-3); margin-top: 4px;">Password removed permanently</div>
@@ -257,22 +252,22 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
       <a href="protect-pdf.html" class="mini-card">
-        <div class="mini-icon">🔒</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Protect PDF</div>
         <div class="mini-desc">Add a password to your PDF</div>
       </a>
       <a href="split-pdf.html" class="mini-card">
-        <div class="mini-icon">✂️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Split PDF</div>
         <div class="mini-desc">Break a PDF into separate files</div>
       </a>
       <a href="merge-pdf.html" class="mini-card">
-        <div class="mini-icon">🔗</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Merge PDF</div>
         <div class="mini-desc">Combine multiple PDFs into one</div>
       </a>
       <a href="compress-pdf.html" class="mini-card">
-        <div class="mini-icon">📦</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Compress PDF</div>
         <div class="mini-desc">Reduce PDF file size</div>
       </a>
@@ -302,10 +297,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </main>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 // ── State ──

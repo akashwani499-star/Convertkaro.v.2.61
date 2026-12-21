@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF to Image Free — Convertkaro.in</title>
-<meta name="description" content="Convert PDF pages to JPG, PNG or TIFF images free. High quality, browser-based.">
+<title>PDF to image | ConvertKaro</title>
+<meta name="description" content="Save PDF pages as JPG or PNG.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
@@ -204,26 +204,22 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { padding:24px 20px; flex-direction:column-reverse; gap:12px; text-align:center; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
 <!-- Updated to support multiple files -->
-<input type="file" id="fileInput" accept=".pdf" multiple style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="handleFiles(this.files)">
+<input aria-label="Choose a file" type="file" id="fileInput" accept=".pdf" multiple style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="handleFiles(this.files)">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li> 
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDFs & Convert</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDFs & Convert</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a><span>›</span>
@@ -232,22 +228,22 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 </div>
 
 <div class="page-hero container-1140 fade-up">
-  <div class="tool-icon-big">🖼️</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#images"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">PDF to Image <span class="serif">JPG, PNG or TIFF</span></h1>
-    <p class="page-sub">Convert every PDF page to a high-quality image. Choose format, DPI, and color mode. Free, private, browser-based.</p>
+    <h1 class="page-title">PDF to image</h1>
+    <p class="page-sub">Save selected pages as JPG, PNG or TIFF. Choose the resolution and color mode.</p>
   </div>
 </div>
 
 <div class="main container-1140">
 
-  <div class="upload-zone fade-up" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-    <div class="uz-icon">📄</div>
+  <div class="upload-zone fade-up" id="uploadZone" role="button" tabindex="0" data-picker="fileInput" onclick="document.getElementById('fileInput').click()">
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your PDFs here</div>
     <div class="uz-sub">or click to choose files from your device</div>
     <div class="uz-btn">Choose PDF Files</div>
     <div class="uz-privacy" style="margin-top: 18px; font-size: 13px; color: var(--ink-3); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px;">
-      🔒 Your files never leave your device — 100% private
+      Your files never leave your device
     </div>
   </div>
 
@@ -259,9 +255,9 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
           <div class="panel-filename" id="panelFilename">document.pdf</div>
           <div class="panel-filemeta" id="panelFilemeta">0 pages</div>
         </div>
-        <span class="badge-ok">✓ Loaded</span>
+        <span class="badge-ok">Loaded</span>
       </div>
-      <button class="btn-remove" onclick="resetTool()">✕ Remove</button>
+      <button class="btn-remove" onclick="resetTool()">Remove</button>
     </div>
 
     <div class="format-section">
@@ -298,7 +294,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         </div>
       </div>
       <div class="cmyk-notice" id="cmykNotice">
-        🖨️ <b>Print Workflow:</b> Your PDF is rendered at High-Res (300 DPI equivalent) to keep all pixels intact. It is then converted to <b>CMYK colour space</b> and tagged as <b>72 DPI</b> (Resample OFF) for professional print output — matching the exact workflow shown in Photoshop. The TIFF file is saved as a multi-page archive in a ZIP.
+        <b>Print Workflow:</b> Your PDF is rendered at High-Res (300 DPI equivalent) to keep all pixels intact. It is then converted to <b>CMYK colour space</b> and tagged as <b>72 DPI</b> (Resample OFF) for professional print output — matching the exact workflow shown in Photoshop. The TIFF file is saved as a multi-page archive in a ZIP.
       </div>
     </div>
 
@@ -309,7 +305,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         <div class="settings-row">
           <div class="setting-group" id="qualityGroup">
             <div class="setting-label">JPG Quality</div>
-            <select class="setting-select" id="jpgQuality">
+            <select aria-label="JPEG quality" class="setting-select" id="jpgQuality">
               <option value="1.0">Maximum (100%)</option>
               <option value="0.95" selected>High (95%)</option>
               <option value="0.85">Good (85%)</option>
@@ -327,12 +323,12 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
               <button type="button" class="dpi-preset" onclick="setDpi(600)">600</button>
               <button type="button" class="dpi-preset" onclick="setDpi(1200)">1200</button>
             </div>
-            <input type="hidden" id="dpiInput" value="300">
+            <input aria-label="Resolution in DPI" type="hidden" id="dpiInput" value="300">
           </div>
           
           <div class="setting-group">
             <div class="setting-label">Background</div>
-            <select class="setting-select" id="bgColor">
+            <select aria-label="Background color" class="setting-select" id="bgColor">
               <option value="white" selected>White</option>
               <option value="transparent">Transparent (PNG only)</option>
             </select>
@@ -366,7 +362,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         <button class="page-mode-btn" onclick="setPageMode('range')" id="pmRange">Custom range</button>
       </div>
       <div id="rangeWrap" style="display:none">
-        <input type="text" class="page-range-input" id="rangeInput" placeholder="e.g. 1-3, 5, 7-9">
+        <input aria-label="Page range" type="text" class="page-range-input" id="rangeInput" placeholder="e.g. 1-3, 5, 7-9">
         <div class="page-hint">Enter page numbers or ranges separated by commas. This range will be extracted from each uploaded PDF.</div>
       </div>
     </div>
@@ -374,7 +370,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-inner">
         <div class="progress-row">
-          <div class="progress-lbl" id="progressLbl">Converting...</div>
+          <div class="progress-lbl" id="progressLbl" role="status" aria-atomic="true">Converting...</div>
           <div class="progress-pct" id="progressPct">0%</div>
         </div>
         <div class="line-loader" id="lineLoader">
@@ -386,7 +382,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
     <div class="convert-action" id="convertAction">
       <button class="btn-convert" id="convertBtn" onclick="doConvert()">
-        🖼️ Convert to Images
+        Convert to Images
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="convert-info" id="convertInfo">Ready to convert</div>
@@ -394,9 +390,9 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
   </div>
 
-  <div class="result-panel" id="resultPanel">
+  <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
-      <div class="result-title" id="resultTitle">✅ Conversion complete!</div>
+      <div class="result-title" id="resultTitle">Conversion complete!</div>
       <button type="button" class="btn-dl-all" onclick="downloadAll()">
         ⬇ Download All (ZIP)
       </button>
@@ -412,22 +408,22 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
       <a href="protect-pdf.html" class="mini-card">
-        <div class="mini-icon">🔒</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Protect PDF</div>
         <div class="mini-desc">Add a password to your PDF</div>
       </a>
       <a href="split-pdf.html" class="mini-card">
-        <div class="mini-icon">✂️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Split PDF</div>
         <div class="mini-desc">Break a PDF into separate files</div>
       </a>
       <a href="merge-pdf.html" class="mini-card">
-        <div class="mini-icon">🔗</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Merge PDF</div>
         <div class="mini-desc">Combine multiple PDFs into one</div>
       </a>
       <a href="compress-pdf.html" class="mini-card">
-        <div class="mini-icon">📦</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Compress PDF</div>
         <div class="mini-desc">Reduce PDF file size</div>
       </a>
@@ -457,10 +453,11 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </div>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image to PDF Free — Convertkaro.in</title>
-<meta name="description" content="Convert JPG, PNG images to a single PDF document for free. No upload, works entirely in your browser.">
+<title>Image to PDF | ConvertKaro</title>
+<meta name="description" content="Combine JPG and PNG photos into a PDF.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="pdf-lib.min.js"></script>
 
 <style>
@@ -210,25 +210,21 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
   footer { padding:24px 20px; flex-direction:column; gap:8px; text-align:center; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<input type="file" id="fileInput" class="hidden-input" accept=".jpg, .jpeg, .png" multiple onchange="handleFiles(this.files)">
+<input aria-label="Choose a file" type="file" id="fileInput" class="hidden-input" accept=".jpg, .jpeg, .png" multiple onchange="handleFiles(this.files)">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta">Upload Images</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta">Upload Images</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a>
@@ -239,21 +235,21 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
 </div>
 
 <div class="page-hero fade-up">
-  <div class="tool-icon-big">🖼️</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#file-image"/></svg></div>
   <div>
-    <h1 class="page-title">Image to PDF <span class="serif">JPG & PNG</span></h1>
-    <p class="page-sub">Convert your images into a single, high-quality PDF document. Drag to reorder. 100% free and private.</p>
+    <h1 class="page-title">Image to PDF</h1>
+    <p class="page-sub">Choose JPG or PNG images, then drag them into reading order.</p>
   </div>
 </div>
 
 <div class="main">
 
-  <div class="upload-zone fade-up" id="dropArea" onclick="document.getElementById('fileInput').click()">
-    <div class="uz-icon">📸</div>
+  <div class="upload-zone fade-up" id="dropArea" role="button" tabindex="0" data-picker="fileInput" onclick="document.getElementById('fileInput').click()">
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your Images here</div>
     <div class="uz-sub">or click to choose files from your device</div>
     <div class="uz-btn">Choose Images</div>
-    <div class="uz-note">🔒 Processed in your browser — files never leave your device</div>
+    <div class="uz-note">Processed in your browser — files never leave your device</div>
   </div>
 
   <div class="file-panel" id="filePanel">
@@ -269,14 +265,14 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
       <div class="settings-row">
         <div class="setting-group">
           <label class="setting-label">Page Size</label>
-          <select id="pageSize" class="setting-select">
+          <select aria-label="Page size" id="pageSize" class="setting-select">
             <option value="fit" selected>Fit (Same as image size)</option>
             <option value="a4">A4 (Standard document)</option>
           </select>
         </div>
         <div class="setting-group">
           <label class="setting-label">Page Margin</label>
-          <select id="pageMargin" class="setting-select">
+          <select aria-label="Page margin" id="pageMargin" class="setting-select">
             <option value="0" selected>No margin (Full page)</option>
             <option value="20">Small margin</option>
             <option value="50">Big margin</option>
@@ -288,7 +284,7 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
     <div class="file-list" id="fileList"></div>
 
     <div class="add-more-row">
-      <label for="fileInput" class="btn-add-more">
+      <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="btn-add-more">
         <span>＋</span> Add more images
       </label>
     </div>
@@ -296,7 +292,7 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-inner">
         <div class="progress-row">
-          <div class="progress-label" id="progressLabel">Creating PDF...</div>
+          <div class="progress-label" id="progressLabel" role="status" aria-atomic="true">Creating PDF...</div>
           <div class="progress-pct" id="progressPct">0%</div>
         </div>
         <div class="line-loader" id="lineLoader">
@@ -308,19 +304,19 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
 
     <div class="merge-action" id="mergeAction">
       <button class="btn-merge" id="mergeBtn" onclick="doConvert()">
-        🖼️ Convert to PDF
+        Convert to PDF
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </div>
 
-  <div class="result-panel" id="resultPanel">
+  <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
-      <div class="result-title">✅ PDF created successfully!</div>
+      <div class="result-title">PDF created successfully!</div>
       <button class="btn-download" id="downloadBtn" onclick="downloadResult()">⬇ Download PDF</button>
     </div>
     <div class="result-body">
-      <div class="result-icon">📄</div>
+      <div class="result-icon"></div>
       <div>
         <div class="result-fname" id="resultName">images_converted.pdf</div>
         <div class="result-fmeta" id="resultMeta">Ready to download</div>
@@ -334,10 +330,10 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
   <div class="other-tools fade-up">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -364,10 +360,11 @@ footer { border-top:1px solid var(--border); padding:32px 48px; background:var(-
 
 </div>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 let files = [];

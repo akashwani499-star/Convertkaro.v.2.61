@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free QR Code Generator (Link & Wi-Fi) — Convertkaro.in</title>
-<meta name="description" content="Generate QR codes for links, text, and Wi-Fi instantly. Add custom titles. 100% free and private.">
+<title>Create QR Code | ConvertKaro</title>
+<meta name="description" content="Turn a link or text into a QR code.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
@@ -109,65 +109,49 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { flex-direction:column-reverse; gap:12px; text-align:center;}
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li> 
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <a href="#workspace" class="nav-cta">Create QR Code</a>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><a href="#workspace" class="nav-cta">Create QR Code</a></nav></div></header>
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>QR Code Generator</strong>
 </div>
 
 <header class="page-hero container-1140">
-  <div class="tool-icon-big">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-      <rect x="6" y="6" width="1" height="1"></rect>
-      <rect x="17" y="6" width="1" height="1"></rect>
-      <rect x="17" y="17" width="1" height="1"></rect>
-      <rect x="6" y="17" width="1" height="1"></rect>
-    </svg>
-  </div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#qr-code"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Create <span class="serif">QR Code</span></h1>
-    <p class="page-sub">Turn any link, text, or Wi-Fi password into a scannable QR code instantly.<br>High-quality and ready to download.</p>
+    <h1 class="page-title">Create QR Code</h1>
+    <p class="page-sub">Create a QR code for text, a link or a Wi-Fi network.</p>
   </div>
-</header><main class="main-content container-1140">
+</header><main id="ck-main" tabindex="-1" class="main-content container-1140">
   <div class="workspace" id="workspace">
     <div class="panel-box">
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('textTab', event)">🔗 Link / Text</button>
-        <button class="tab-btn" onclick="switchTab('wifiTab', event)">📶 Wi-Fi</button>
+        <button class="tab-btn active" onclick="switchTab('textTab', event)">Link / Text</button>
+        <button class="tab-btn" onclick="switchTab('wifiTab', event)">Wi-Fi</button>
       </div>
       
       <div id="textTab" class="tab-content active input-wrap">
         <label class="input-label">Enter Link or Text *</label>
-        <textarea id="qrText" placeholder="e.g., https://convertkaro.in/"></textarea>
+        <textarea aria-label="Text or URL" id="qrText" placeholder="e.g., https://convertkaro.in/"></textarea>
       </div>
 
       <div id="wifiTab" class="tab-content input-wrap">
         <label class="input-label">Network Name (SSID) *</label>
-        <input type="text" id="wifiName" placeholder="e.g., JioFiber-5G">
+        <input aria-label="Wi-Fi network name" type="text" id="wifiName" placeholder="e.g., JioFiber-5G">
         
         <label class="input-label">Password *</label>
-        <input type="text" id="wifiPass" placeholder="Enter Wi-Fi password">
+        <input aria-label="Wi-Fi password" type="text" id="wifiPass" placeholder="Enter Wi-Fi password">
         
         <label class="input-label">Security Type</label>
-        <select id="wifiType">
+        <select aria-label="Wi-Fi security" id="wifiType">
           <option value="WPA">WPA/WPA2 (Most Common)</option>
           <option value="WEP">WEP</option>
           <option value="nopass">None (Open Network)</option>
@@ -176,16 +160,16 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
       <div class="input-wrap" style="border-top:1px solid var(--border); padding-top:24px; margin-top:10px;">
         <label class="input-label">Add a Title (Optional)</label>
-        <input type="text" id="qrTitle" placeholder="e.g., Scan to Connect!">
+        <input aria-label="QR code title" type="text" id="qrTitle" placeholder="e.g., Scan to Connect!">
       </div>
       
-      <button class="btn-generate" onclick="generateQR()">✨ Generate QR Code</button>
+      <button class="btn-generate" onclick="generateQR()">Generate QR Code</button>
     </div>
 
     <div class="panel-box" style="display:flex; flex-direction:column;">
       <h3 style="font-size:16px; font-weight:800; color:var(--ink); margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:16px;">Preview Result</h3>
       <div class="qr-preview-area" id="qrPreviewArea">
-        <div class="placeholder-qr" id="qrPlaceholder">📱</div>
+        <div class="placeholder-qr" id="qrPlaceholder"></div>
         <div id="finalQrContainer"></div>
       </div>
       <button class="btn-download" id="downloadBtn" onclick="downloadQR()">⬇ Download PNG</button>
@@ -195,10 +179,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   <div class="other-tools">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="watermark-pdf.html" class="mini-card"><div class="mini-icon">💧</div><div class="mini-name">Watermark PDF</div><div class="mini-desc">Add text stamps to PDF</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="watermark-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Watermark PDF</div><div class="mini-desc">Add text stamps to PDF</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -227,10 +211,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 <div id="hiddenQrRenderer" style="display:none;"></div>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 let currentTab = 'textTab';

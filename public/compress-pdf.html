@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compress PDF Free — Convertkaro.in</title>
-<meta name="description" content="Compress your PDF and reduce file size for free. Choose quality level. Works in your browser — no upload needed.">
+<title>Compress PDF | ConvertKaro</title>
+<meta name="description" content="Shrink files by adjusting image quality.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -78,25 +78,21 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   footer { flex-direction: column; gap: 12px; text-align: center; }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<input type="file" id="fileInput" accept=".pdf" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="handleFile(this.files[0])">
+<input aria-label="Choose a file" type="file" id="fileInput" accept=".pdf" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="handleFile(this.files[0])">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Compress</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Compress</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a>
@@ -107,21 +103,21 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
 </div>
 
 <div class="page-hero fade-up">
-  <div class="tool-icon-big">📦</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#shrink"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Compress PDF <span class="serif">reduce size, keep quality</span></h1>
-    <p class="page-sub">Choose your compression level and shrink your PDF instantly. Free, private, browser-based.</p>
+    <h1 class="page-title">Compress PDF</h1>
+    <p class="page-sub">Adjust quality to reduce file size. Check the result before submitting it.</p>
   </div>
 </div>
 
 <div class="main">
 
   <div class="upload-zone fade-up" id="uploadZone">
-    <div class="uz-icon">📄</div>
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your PDF here</div>
     <div class="uz-sub">or click the button to choose a file</div>
-    <label for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose PDF File</label>
-    <div class="uz-privacy">🔒 Your file never leaves your device — 100% private</div>
+    <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose PDF File</label>
+    <div class="uz-privacy">Your file never leaves your device</div>
   </div>
 
   <div class="tool-panel" id="toolPanel">
@@ -131,28 +127,28 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
           <div class="panel-filename" id="panelFilename">document.pdf</div>
           <div class="panel-filemeta" id="panelFilemeta">0 pages · 0 KB</div>
         </div>
-        <span class="badge-loaded">✓ Loaded</span>
+        <span class="badge-loaded">Loaded</span>
       </div>
-      <button class="btn-remove" onclick="resetTool()">✕ Remove</button>
+      <button class="btn-remove" onclick="resetTool()">Remove</button>
     </div>
 
     <div class="settings-section">
       <div class="settings-label">Choose compression level</div>
       <div class="quality-cards">
         <div class="q-card" onclick="setQuality('screen')" id="qScreen">
-          <div class="q-icon">🌐</div>
+          <div class="q-icon"></div>
           <div class="q-name">Web / Screen</div>
           <div class="q-desc">Small file size, good for email and web sharing</div>
           <div class="q-reduction">~70% smaller</div>
         </div>
         <div class="q-card active" onclick="setQuality('ebook')" id="qEbook">
-          <div class="q-icon">⚖️</div>
+          <div class="q-icon"></div>
           <div class="q-name">Balanced</div>
           <div class="q-desc">Good balance of size and quality — recommended</div>
           <div class="q-reduction">~50% smaller</div>
         </div>
         <div class="q-card" onclick="setQuality('prepress')" id="qPrepress">
-          <div class="q-icon">🖨️</div>
+          <div class="q-icon"></div>
           <div class="q-name">High Quality</div>
           <div class="q-desc">Best quality, moderate size reduction</div>
           <div class="q-reduction">~25% smaller</div>
@@ -167,7 +163,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
         <div class="slider-track">
           <div class="slider-fill" id="sliderFill" style="width:72%"></div>
         </div>
-        <input type="range" class="slider-thumb-track" id="qualitySlider" min="10" max="95" value="72" oninput="onSliderChange(this.value)">
+        <input aria-label="Compression quality" type="range" class="slider-thumb-track" id="qualitySlider" min="10" max="95" value="72" oninput="onSliderChange(this.value)">
         <div class="slider-labels">
           <span>Max compression</span>
           <span>Best quality</span>
@@ -178,7 +174,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-inner">
         <div class="progress-row">
-          <div class="progress-label" id="progressLbl">Compressing...</div>
+          <div class="progress-label" id="progressLbl" role="status" aria-atomic="true">Compressing...</div>
           <div class="progress-pct" id="progressPct">0%</div>
         </div>
         <div class="line-loader" id="lineLoader">
@@ -190,16 +186,16 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
 
     <div class="compress-action" id="compressAction">
       <button class="btn-compress" id="compressBtn" onclick="doCompress()">
-        📦 Compress & Download
+        Compress & Download
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="compress-info" id="compressInfo">Ready to compress</div>
     </div>
   </div>
 
-  <div class="result-panel" id="resultPanel">
+  <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
-      <div class="result-title">✅ Compressed successfully!</div>
+      <div class="result-title">Compressed successfully!</div>
       <button class="btn-download" onclick="downloadResult()">⬇ Download PDF</button>
     </div>
     <div class="result-body" style="display:flex; justify-content:space-between; align-items:center; padding:24px 28px; border-bottom: 1px solid var(--border);">
@@ -227,22 +223,22 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
       <a href="split-pdf.html" class="mini-card">
-        <div class="mini-icon">✂️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Split PDF</div>
         <div class="mini-desc">Break a PDF into separate files</div>
       </a>
       <a href="merge-pdf.html" class="mini-card">
-        <div class="mini-icon">🔗</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Merge PDF</div>
         <div class="mini-desc">Combine multiple PDFs into one</div>
       </a>
       <a href="protect-pdf.html" class="mini-card">
-        <div class="mini-icon">🔒</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Protect PDF</div>
         <div class="mini-desc">Add a password to your PDF</div>
       </a>
       <a href="pdf-to-image.html" class="mini-card">
-        <div class="mini-icon">🖼️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">PDF to Image</div>
         <div class="mini-desc">Convert PDF pages to JPG/PNG</div>
       </a>
@@ -272,10 +268,11 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
 
 </div>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';

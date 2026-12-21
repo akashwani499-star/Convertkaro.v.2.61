@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Watermark your PDF — Convertkaro.in</title>
-<meta name="description" content="Add multiple custom text watermarks to your PDF files. Drag, drop, rotate, and resize instantly.">
+<title>Watermark PDF | ConvertKaro</title>
+<meta name="description" content="Position text over your PDF pages.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <script src="pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
@@ -118,44 +118,40 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { flex-direction:column; gap:12px; text-align:center;}
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li> 
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer;">Upload PDF & Watermark</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer;">Upload PDF & Watermark</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Watermark PDF</strong>
 </div>
 
 <div class="page-hero">
-  <div class="tool-icon-big">💧</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#stamp"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Watermark <span class="serif">your PDF</span></h1>
-    <p class="page-sub">Professionally add multiple text watermarks to your PDF. Drag to position, rotate, and adjust opacity in real-time.</p>
+    <h1 class="page-title">Watermark PDF</h1>
+    <p class="page-sub">Position your text, then adjust its size, angle and opacity.</p>
   </div>
 </div>
 
 <div class="main">
-  <input type="file" id="fileInput" accept=".pdf" onchange="handleFile(this.files[0])">
+  <input aria-label="Choose a file" type="file" id="fileInput" accept=".pdf" onchange="handleFile(this.files[0])">
   
-  <label class="upload-zone" id="uploadZone" for="fileInput">
-    <div class="uz-icon">📄</div>
+  <label role="button" data-picker="fileInput" tabindex="0" class="upload-zone" id="uploadZone" for="fileInput">
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your PDF here</div>
     <p class="uz-sub">or click to choose a file from your device</p>
     <div class="uz-btn">Choose PDF File</div>
     <div class="uz-disclaimer">
-      <span>🔒</span> Your file never leaves your device — 100% private
+      <span></span> Your file never leaves your device
     </div>
   </label>
 
@@ -165,30 +161,30 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         <span>Settings</span>
         <div style="display:flex; gap:6px;">
           <button onclick="addWatermark()" style="background:var(--ink); color:#fff; border:none; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;">+ Add New</button>
-          <button onclick="deleteActive()" style="background:rgba(224,43,32,0.1); color:var(--red); border:none; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;">🗑️ Delete</button>
+          <button onclick="deleteActive()" style="background:rgba(224,43,32,0.1); color:var(--red); border:none; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;">Delete</button>
         </div>
       </div>
 
-      <button onclick="snapToCenter()" style="width:100%; margin-bottom:20px; background:transparent; border:1.5px dashed var(--border); padding:10px; border-radius:10px; font-weight:600; cursor:pointer; font-size:13px; font-family:inherit; transition:0.2s;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">🎯 Snap to Center</button>
+      <button onclick="snapToCenter()" style="width:100%; margin-bottom:20px; background:transparent; border:1.5px dashed var(--border); padding:10px; border-radius:10px; font-weight:600; cursor:pointer; font-size:13px; font-family:inherit; transition:0.2s;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">Snap to Center</button>
       
       <div class="control-item">
         <label>Watermark Text</label>
-        <input type="text" id="wmText" class="input-text" value="CONFIDENTIAL" oninput="updateUI()">
+        <input aria-label="Watermark text" type="text" id="wmText" class="input-text" value="CONFIDENTIAL" oninput="updateUI()">
       </div>
 
       <div class="control-item">
         <label>Text Size (<span id="v-size">60</span>px)</label>
-        <input type="range" id="sizeSlider" class="range-input" min="10" max="150" value="60" oninput="updateUI()">
+        <input aria-label="Watermark size" type="range" id="sizeSlider" class="range-input" min="10" max="150" value="60" oninput="updateUI()">
       </div>
 
       <div class="control-item">
         <label>Rotation (<span id="v-angle">-45</span>°)</label>
-        <input type="range" id="angleSlider" class="range-input" min="-180" max="180" value="-45" oninput="updateUI()">
+        <input aria-label="Watermark angle" type="range" id="angleSlider" class="range-input" min="-180" max="180" value="-45" oninput="updateUI()">
       </div>
 
       <div class="control-item">
         <label>Opacity (<span id="v-opacity">0.4</span>)</label>
-        <input type="range" id="opacitySlider" class="range-input" min="0.1" max="1" step="0.1" value="0.4" oninput="updateUI()">
+        <input aria-label="Watermark opacity" type="range" id="opacitySlider" class="range-input" min="0.1" max="1" step="0.1" value="0.4" oninput="updateUI()">
       </div>
 
       <button class="download-btn" id="actionBtn" onclick="applyWatermark()">⬇ Stamp & Download PDF</button>
@@ -202,17 +198,17 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
           <canvas id="pdfCanvas"></canvas>
           </div>
       </div>
-      <p style="text-align:center; font-size:12px; color:var(--ink-3); margin-top:16px;">💡 Click to select a watermark. Drag to move it.</p>
+      <p style="text-align:center; font-size:12px; color:var(--ink-3); margin-top:16px;">Click to select a watermark. Drag to move it.</p>
     </section>
   </div>
 
   <div class="other-tools" id="otherToolsSection">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -239,10 +235,11 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </div>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 let originalBytes = null, pdfPageW = 0, pdfPageH = 0;

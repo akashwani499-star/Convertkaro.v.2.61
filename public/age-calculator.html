@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exact Age Calculator — Convertkaro.in</title>
-<meta name="description" content="Calculate your exact age in years, months, and days for Govt. exams and online form cut-off dates.">
+<title>Exact Age Calculator | ConvertKaro</title>
+<meta name="description" content="Get your exact age on a cut-off date.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css">
 
@@ -118,36 +118,31 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 .is-selected .pika-button { background: var(--red); box-shadow: none; border-radius: 6px; }
 .pika-button:hover { background: var(--red-light); color: var(--red); border-radius: 6px; }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li> 
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <button class="nav-cta" onclick="document.getElementById('dobInput').focus()">Calculate Age</button>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><button class="nav-cta" onclick="document.getElementById('dobInput').focus()">Calculate Age</button></nav></div></header>
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Age Calculator</strong>
 </div>
 
 <header class="page-hero container-1140">
-  <div class="tool-icon-big">📅</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#calendar-days"/></svg></div>
   <div class="page-hero-text">
-    <div class="student-badge-hero">👨‍🎓 Govt. Job & College Forms</div>
-    <h1 class="page-title">Exact Age <span class="serif">Calculator</span></h1>
+    <div class="student-badge-hero">Govt. Job & College Forms</div>
+    <h1 class="page-title">Exact Age Calculator</h1>
     <p class="page-sub">Calculate your exact age in years, months, and days for Govt. exams and online form cut-off dates.</p>
   </div>
 </header>
 
-<main class="main-content container-1140">
+<main id="ck-main" tabindex="-1" class="main-content container-1140">
   
   <div class="dob-layout">
     <div class="dob-form-card">
@@ -155,12 +150,12 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         
         <div class="form-group">
           <label>Your Date of Birth *</label>
-          <input type="text" id="dobInput" class="form-input" placeholder="DD/MM/YYYY" autocomplete="off" maxlength="10">
+          <input aria-label="Date of birth, DD/MM/YYYY" type="text" id="dobInput" class="form-input" placeholder="DD/MM/YYYY" autocomplete="off" maxlength="10">
         </div>
 
         <div class="form-group">
           <label>Calculate Age As On *</label>
-          <input type="text" id="targetDate" class="form-input" placeholder="DD/MM/YYYY" autocomplete="off" maxlength="10">
+          <input aria-label="Cut-off date, DD/MM/YYYY" type="text" id="targetDate" class="form-input" placeholder="DD/MM/YYYY" autocomplete="off" maxlength="10">
           <div class="form-hint">Defaults to today. Adjust based on form notification.</div>
         </div>
 
@@ -169,7 +164,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
     <div class="age-result-box" id="ageResultBox">
       <div class="age-placeholder" id="agePlaceholder">
-        <div class="ap-icon">⏱️</div>
+        <div class="ap-icon">⏱</div>
         <div class="ap-title">Ready to calculate</div>
         <div class="ap-sub">Type your dates or select from the calendar,<br>then click calculate to see your exact age.</div>
       </div>
@@ -193,10 +188,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   <div class="other-tools">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -223,10 +218,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </main>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
 

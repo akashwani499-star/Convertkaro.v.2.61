@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word to PDF Converter — Convertkaro.in</title>
-<meta name="description" content="Convert your Word documents (.docx) to PDF instantly. 100% offline, free, and secure.">
+<title>Word to PDF | ConvertKaro</title>
+<meta name="description" content="Save the text of a DOCX file as a PDF.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -43,60 +43,59 @@ input[type="file"] { display:none; }
 
 .loading-msg { display: none; text-align: center; font-size: 18px; font-weight: 700; color: var(--ink); padding: 40px; }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-    <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
         <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
         <div class="logo-name">Convertkaro<span>.in</span></div>
     </a>
-
-<ul class="nav-links">
-  <li><a href="index.html#tools">Tools</a></li>
-  <li><a href="index.html#how">How it works</a></li> <li><a href="index.html#about">About</a></li>
-</ul></nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb" style="padding:88px 48px 0; font-size:13px;"><a href="index.html" style="color:#888; text-decoration:none;">Home</a> › <strong style="color:#333;">Word to PDF</strong></div>
 
 <div class="page-hero">
-    <div class="tool-icon-big">📝</div>
+    <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#file-text"/></svg></div>
     <div>
-        <div style="display:inline-block; background:#e8f0fe; color:#1967d2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; margin-bottom:8px;">📄 Document Tool</div>
-        <h1 class="page-title">Word to <span class="serif">PDF</span></h1>
-        <p class="page-sub">Convert .docx files to PDF instantly in your browser. No server uploads required.</p>
+        <div style="display:inline-block; background:#e8f0fe; color:#1967d2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; margin-bottom:8px;">Document Tool</div>
+        <h1 class="page-title">Word to PDF</h1>
+        <p class="page-sub">Convert DOCX text to PDF. Images and original formatting are omitted.</p>
     </div>
 </div>
 
 <div class="main">
     
-    <label class="upload-zone" id="uploadZone" for="fileInput">
-        <div class="uz-icon">W</div>
+    <input aria-label="Choose a file" type="file" id="fileInput" accept=".docx" hidden>
+    <label role="button" data-picker="fileInput" tabindex="0" class="upload-zone" id="uploadZone" for="fileInput">
+        <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
         <div class="uz-title">Upload Word Document</div>
         <div style="font-size:13px; color:#888;">Select a .docx file to convert</div>
         <div class="uz-btn">Choose .DOCX File</div>
     </label>
 
-    <div id="loadingMsg" class="loading-msg">⏳ Reading your document... Please wait.</div>
+    <div id="loadingMsg" role="status" aria-atomic="true" class="loading-msg">⏳ Reading your document... Please wait.</div>
 
     <div class="workspace" id="workspace">
         
         <div class="action-bar">
             <div class="file-info">
-                <div style="font-size:24px;">📄</div>
+                <div style="font-size:24px;"></div>
                 <div>
                     <div class="file-name" id="fileName">document.docx</div>
                     <div class="file-size" id="fileSize">0 KB</div>
                 </div>
             </div>
             <div style="display:flex; gap:12px;">
-                <button class="btn-reset" onclick="location.reload()">✕ Cancel</button>
+                <button class="btn-reset" onclick="location.reload()">Cancel</button>
                 <button class="btn-primary" id="btnDownload" onclick="downloadPDF()">⬇ Download as PDF</button>
             </div>
         </div>
 
         <div style="text-align:center; font-size:13px; color:var(--ink-3);">
-            💡 <b>Preview:</b> Check your document below. Text only. Images and formatting are omitted. 
+            <b>Preview:</b> Check your document below. Text only. Images and formatting are omitted. 
         </div>
 
         <div class="doc-preview-wrapper">
@@ -123,12 +122,12 @@ function handleFile(file) {
     if (!file) return;
     
     // Check if it's a docx file
-    if (!file.name.endsWith('.docx')) {
+    if (!file.name.toLowerCase().endsWith('.docx')) {
         alert("Please upload a valid .docx Word file.");
         return;
     }
 
-    originalFileName = file.name.replace('.docx', '');
+    originalFileName = file.name.slice(0,-5);
     document.getElementById('fileName').textContent = file.name;
     document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
 
@@ -140,10 +139,11 @@ function handleFile(file) {
     reader.onload = function(event) {
         const arrayBuffer = event.target.result;
         
-        mammoth.extractRawText({arrayBuffer: arrayBuffer})
+        Promise.resolve().then(()=>mammoth.extractRawText({arrayBuffer}))
             .then(displayResult)
             .catch(handleError);
     };
+    reader.onerror=()=>handleError(reader.error);
     reader.readAsArrayBuffer(file);
 }
 
@@ -164,7 +164,8 @@ function displayResult(result) {
 function handleError(err) {
     console.error(err);
     alert("Error reading the Word document. Make sure it's a valid .docx file.");
-    location.reload();
+    document.getElementById('loadingMsg').style.display='none';
+    zone.style.display='';fileInput.value='';zone.focus();
 }
 
 // Convert the HTML Preview into a PDF using html2pdf.js
@@ -185,14 +186,19 @@ function downloadPDF() {
     };
 
     // Generate and download
-    html2pdf().set(opt).from(element).save().then(() => {
-        btn.innerText = "✅ Downloaded Successfully";
+    Promise.resolve().then(()=>html2pdf().set(opt).from(element).save()).then(() => {
+        btn.innerText = "✅ Download started";
         setTimeout(() => {
             btn.innerText = "⬇ Download as PDF";
             btn.disabled = false;
         }, 3000);
-    });
+    }).catch(()=>{btn.disabled=false;btn.innerText="Retry download";alert("Could not create a PDF. Check your connection and try again.");});
 }
 </script>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 </body>
 </html>

@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>Convert Unicode to Krutidev & 4CGandhi | Hindi Font Converter</title>
-    <meta name="description" content="Free online Hindi font converter. Convert Unicode (Mangal) to Kruti Dev, 4CGandhi, and vice versa instantly with 100% accuracy.">
+    <title>Hindi Font Converter | ConvertKaro</title>
+    <meta name="description" content="Build a résumé on the ConvertKaro CV site.">
     <meta name="keywords" content="convert unicode to krutidev, convert unicode to 4cgandhi, convert 4cghandi to krutidev, convert krutidev to 4cgandhi, hindi font converter, mangal to krutidev">
     
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
 
     <script src="converter_files/converter.js"></script>    
     <script src="converter_files/converter3.js"></script>   
@@ -142,30 +142,28 @@
             .footer-right { align-items: center; }
         }
     </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<nav>
-    <div class="container-1140" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-        <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
             <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
             <div class="logo-name">Convertkaro<span>.in</span></div>
         </a>
-        <div style="font-size: 13px; font-weight: 500; color: var(--ink-3);">Hindi Font Engine V2.0</div>
-    </div>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a></nav></div></header>
 
 <header class="page-hero container-1140">
-    <div class="tool-icon-big">📝</div>
+    <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#languages"/></svg></div>
     <div class="page-hero-text">
-        <h1 class="page-title">Hindi Font <span class="serif">Converter</span></h1>
-        <p class="page-sub">Convert Unicode to 4CGandhi & Kruti Dev instantly with 100% accuracy.</p>
+        <h1 class="page-title">Hindi Font Converter</h1>
+        <p class="page-sub">Convert Hindi Unicode to 4CGandhi or Kruti Dev. Proofread the output before printing.</p>
     </div>
 </header>
 
-<main class="main-content container-1140">
+<main id="ck-main" tabindex="-1" class="main-content container-1140">
     
     <div class="sbs-container">
         <div class="sbs-header-row">
@@ -179,19 +177,19 @@
         </div>
 
         <div class="sbs-body-row">
-            <div class="sbs-textarea-wrap"><textarea id="unicode_text" class="sbs-textarea" placeholder="Type Unicode (Mangal) here..."></textarea></div>
-            <div class="sbs-textarea-wrap"><textarea id="legacy_text" class="sbs-textarea legacy-font" placeholder="Result will appear here..."></textarea></div>
+            <div class="sbs-textarea-wrap"><textarea aria-label="Hindi Unicode text" id="unicode_text" lang="hi" class="sbs-textarea" placeholder="Type Unicode (Mangal) here..."></textarea></div>
+            <div class="sbs-textarea-wrap"><textarea aria-label="Legacy font output" id="legacy_text" class="sbs-textarea legacy-font" placeholder="Result will appear here..."></textarea></div>
         </div>
 
         <div class="sbs-footer">
             
             <div class="footer-left">
                 <button class="btn-convert" onclick="executeConversion()">Convert Text</button>
-                <button class="btn-copy-cta" onclick="copyResult()">📋 Copy Result</button>
+                <button class="btn-copy-cta" onclick="copyResult()">Copy Result</button>
             </div>
             
             <div class="footer-right">
-                <span class="warning-label">⚠️ check font direction before convert</span>
+                <span class="warning-label">check font direction before convert</span>
                 <div class="toggle-container">
                     <div class="toggle-bg" id="toggle_bg"></div>
                     <button class="toggle-btn active" onclick="setTargetFont(0, '4CGandhi')">4CGandhi</button>
@@ -223,9 +221,10 @@
 
 </main>
 
-<footer>
-    <div>© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
     let currentMode = 'U2L'; 

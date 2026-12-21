@@ -67,7 +67,7 @@ function organizePages(file,count,order,onChange){
   if(!items.length){note.textContent='Enter a valid page list to see the preview.';return}
   items.forEach((page,i)=>{
    const tile=document.createElement('div');
-   tile.className='tile';tile.draggable=true;tile.tabIndex=0;tile.dataset.page=page;tile.dataset.index=i;
+   tile.className='tile';tile.draggable=true;tile.tabIndex=0;tile.setAttribute('role','group');tile.dataset.page=page;tile.dataset.index=i;
    tile.setAttribute('aria-label','Page '+page+', position '+(i+1)+' of '+items.length);
    tile.innerHTML='<div class="sheet">Page '+page+'</div><div class="tileBar"><button type="button" aria-label="Move page '+page+' earlier">←</button><b>'+page+'</b><button type="button" aria-label="Move page '+page+' later">→</button></div>';
    const [left,right]=tile.querySelectorAll('button');
@@ -95,7 +95,7 @@ function organizePages(file,count,order,onChange){
    const lib=await import('./pdfjs/pdf.min.mjs');
    if(closed)return;
    lib.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.mjs';
-   const data=file.demo?await demoPdf(PDFLib):new Uint8Array(await file.arrayBuffer());
+   const data=file.demo?file.bytes:new Uint8Array(await file.arrayBuffer());
    if(closed)return;
    task=lib.getDocument({data,isEvalSupported:false,enableXfa:false,stopAtErrors:false,standardFontDataUrl:'/pdfjs/standard_fonts/',cMapUrl:'/pdfjs/cmaps/',cMapPacked:true,wasmUrl:'/pdfjs/wasm/'});
    pdf=await task.promise;

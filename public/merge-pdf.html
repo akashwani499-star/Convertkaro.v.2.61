@@ -3,30 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merge PDF Free — Convertkaro.in</title>
-<meta name="description" content="Combine multiple PDF files into one. Free, no upload, works in your browser.">
+<title>Merge PDF | ConvertKaro</title>
+<meta name="description" content="Combine files in the order you choose.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <script src="pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-<ul class="nav-links">
-  <li><a href="index.html#tools">Tools</a></li>
-  <li><a href="index.html#how">How it works</a></li> <li><a href="index.html#about">About</a></li>
-</ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer;">Upload PDFs & Merge</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer;">Upload PDFs & Merge</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a>
@@ -37,25 +34,25 @@
 </div>
 
 <div class="page-hero fade-up">
-  <div class="tool-icon-big">🔗</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#merge"/></svg></div>
   
   <div class="page-hero-text">
-    <h1 class="page-title">Merge PDF <span class="serif">in seconds, free</span></h1>
-    <p class="page-sub">Combine multiple PDFs into one file. Drag to reorder. Works entirely in your browser.</p>
+    <h1 class="page-title">Merge PDF</h1>
+    <p class="page-sub">Choose at least two PDFs, then drag the files into order.</p>
   </div>
 </div>
-<input type="file" id="fileInput" accept=".pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" onchange="handleFiles(this.files)">
+<input aria-label="Choose a file" type="file" id="fileInput" accept=".pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" onchange="handleFiles(this.files)">
 
 <div class="main">
 
   <div class="drop-area fade-up" id="dropArea">
-    <div class="da-icon">📂</div>
+    <div class="da-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="da-title">Drop your PDF files here</div>
     <div class="da-sub">or click the button below to choose files</div>
-    <label for="fileInput" class="da-btn" style="display:inline-block;cursor:pointer;">
+    <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="da-btn" style="display:inline-block;cursor:pointer;">
       Choose PDF Files
     </label>
-    <div class="da-note">🔒 Files never leave your device — 100% private</div>
+    <div class="da-note">Files never leave your device</div>
   </div>
 
   <div class="file-panel" id="filePanel">
@@ -68,7 +65,7 @@
     </div>
     <div class="file-list" id="fileList"></div>
     <div class="add-more-row">
-      <label for="fileInput" class="btn-add-more" style="cursor:pointer;">
+      <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="btn-add-more" style="cursor:pointer;">
         <span>＋</span> Add more PDFs
       </label>
       <span class="add-more-hint" id="totalPagesInfo"></span>
@@ -76,7 +73,7 @@
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-inner">
         <div class="progress-row">
-          <div class="progress-label" id="progressLabel">Merging files...</div>
+          <div class="progress-label" id="progressLabel" role="status" aria-atomic="true">Merging files...</div>
           <div class="progress-pct" id="progressPct">0%</div>
         </div>
         <div class="line-loader" id="lineLoader">
@@ -87,7 +84,7 @@
     </div>
     <div class="merge-action" id="mergeAction">
       <button class="btn-merge" id="mergeBtn" onclick="doMerge()">
-        🔗 Merge & Download PDF
+        Merge & Download PDF
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -96,16 +93,16 @@
     </div>
   </div>
 
-  <div class="result-panel" id="resultPanel">
+  <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
-      <div class="result-title">✅ Merged successfully!</div>
+      <div class="result-title">Merged successfully!</div>
       <button class="btn-download" id="downloadBtn" onclick="downloadResult()">
         ⬇ Download PDF
       </button>
     </div>
     <div class="result-body">
       <div class="result-file-info">
-        <div class="result-icon">📄</div>
+        <div class="result-icon"></div>
         <div>
           <div class="result-fname" id="resultName">merged.pdf</div>
           <div class="result-fmeta" id="resultMeta">Ready to download</div>
@@ -135,22 +132,22 @@
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
       <a href="split-pdf.html" class="mini-card">
-        <div class="mini-icon">✂️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Split PDF</div>
         <div class="mini-desc">Break a PDF into separate files</div>
       </a>
       <a href="compress-pdf.html" class="mini-card">
-        <div class="mini-icon">📦</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Compress PDF</div>
         <div class="mini-desc">Reduce PDF size by %</div>
       </a>
       <a href="protect-pdf.html" class="mini-card">
-        <div class="mini-icon">🔒</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Protect PDF</div>
         <div class="mini-desc">Add a password to your PDF</div>
       </a>
       <a href="pdf-to-image.html" class="mini-card">
-        <div class="mini-icon">🖼️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">PDF to Image</div>
         <div class="mini-desc">Convert PDF pages to JPG/PNG</div>
       </a>
@@ -180,10 +177,11 @@
 
 </div>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';

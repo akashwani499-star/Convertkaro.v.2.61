@@ -1,12 +1,18 @@
 const el=id=>document.getElementById(id),form=document.querySelector('form'),fields=document.querySelector('fieldset'),mode=document.querySelector('.desk').dataset.mode;
 let worker,url,timer,closePreview;
+function pending(value){
+ form.classList.toggle('is-busy',value);
+ el('cancel').hidden=!value;form.querySelector('progress').hidden=!value;
+ el('demo').disabled=value;
+ fields.setAttribute('aria-busy',String(value));
+}
 const message=s=>el('status').textContent=s;
 function discard(){
  if(url)URL.revokeObjectURL(url);
- url=null;el('download').hidden=true;el('feedback').hidden=true;message('');
+ url=null;el('preview').hidden=true;el('preview').removeAttribute('href');el('download').removeAttribute('href');el('download').hidden=true;el('feedback').hidden=true;message('');
 }
 function reset(){
- clearTimeout(timer);worker?.terminate();closePreview?.();closePreview=null;discard();fields.hidden=true;fields.disabled=false;
+ pending(false);el("drop").classList.remove("compact");el("drop").querySelector("strong").textContent="Choose a PDF";clearTimeout(timer);worker?.terminate();closePreview?.();closePreview=null;discard();fields.hidden=true;fields.disabled=false;
  el('demo').hidden=false;el('file').value='';el('info').textContent='Up to 50 MB and 500 pages. Use an unlocked copy.';
 }
 function configure(count){
@@ -24,7 +30,7 @@ function configure(count){
  if(mode==='organize')html=html.replace('New page order','New page order · edit or drag above');
  el('options').innerHTML=html;fields.hidden=false;
 }
-function watch(){timer=setTimeout(()=>{reset();message('Processing timed out. Try a smaller PDF.')},90000)}
+function watch(){pending(true);timer=setTimeout(()=>{reset();message('Processing timed out. Try a smaller PDF.')},90000)}
 function openFile(file){
  if(!file)return;
  reset();
@@ -33,25 +39,31 @@ function openFile(file){
  try{worker=new Worker('worker.js')}catch{message('Open this page using the local server or HTTPS.');return}
  worker.onerror=()=>{reset();message('Could not start PDF processing. Reload and try again.')};
  worker.onmessage=({data})=>{
-  clearTimeout(timer);fields.disabled=false;message('');
+  clearTimeout(timer);pending(false);fields.disabled=false;message('');
   if(data.error)return message(data.error);
   if(data.count){
-   el('info').textContent=file.name+' · '+data.count+' pages';configure(data.count);el('demo').hidden=true;
+   el('drop').classList.add('compact');
+   el('drop').querySelector('strong').textContent='Choose another PDF';
+   if(data.demo)file.bytes=data.demo;
+   el('info').textContent=file.name+' · '+data.count+(data.count===1?' page':' pages');configure(data.count);el('demo').hidden=true;
    if(mode==='organize')closePreview=organizePages(file,data.count,fields.elements.pages,discard);
    else if(file.demo&&fields.elements.pages)fields.elements.pages.value=({remove:'2',rotate:'2',extract:'1,3'})[mode];
+   message('Ready to edit. '+data.count+(data.count===1?' page.':' pages.'));
+   fields.querySelector('input,select,button:not(:disabled)')?.focus();
    return;
   }
   const link=el('download');
   url=URL.createObjectURL(new Blob([data.bytes],{type:'application/pdf'}));
-  link.href=url;link.download=file.name.slice(0,-4)+'-'+mode+'.pdf';link.hidden=false;el('feedback').hidden=false;message('Your PDF is ready.');link.focus();
+  el('preview').href=url;el('preview').hidden=false;link.href=url;link.download=file.name.slice(0,-4)+'-'+mode+'.pdf';link.hidden=false;el('feedback').hidden=false;message('Your PDF is ready · '+Math.max(1,Math.round(data.bytes.byteLength/1024))+' KB');link.focus();
  };
- watch();worker.postMessage({file});
+ watch();worker.postMessage({file,mode});
 }
 el('demo').onclick=()=>openFile({demo:true,name:'ConvertKaro-sample.pdf',size:1});
-el('clear').onclick=reset;
+el('cancel').onclick=()=>{reset();el('file').focus();message('Cancelled. Choose a PDF to start again.')};
+el('clear').onclick=()=>{reset();el('file').focus()};
 el('file').onchange=e=>openFile(e.target.files[0]);
 el('drop').ondragover=e=>e.preventDefault();
-el('drop').ondrop=e=>{e.preventDefault();openFile(e.dataTransfer.files[0])};
+el('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length!==1){message('Drop one PDF at a time.');return}openFile(e.dataTransfer.files[0])};
 fields.oninput=discard;
 form.onsubmit=e=>{
  e.preventDefault();if(fields.hidden||fields.disabled)return;

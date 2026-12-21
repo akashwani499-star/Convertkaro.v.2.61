@@ -1,0 +1,66 @@
+/* Layout only. Keep the original page, text, accent and button colors. */
+.legacy .breadcrumb,.legacy .page-hero,.legacy .main,.legacy .main-content,.legacy .about-hero{
+ width:min(var(--measure),calc(100% - 2 * var(--gutter)));margin-inline:auto;padding-inline:0;min-width:0
+}
+.legacy .breadcrumb{padding-block:18px 0;flex-wrap:wrap;gap:6px;line-height:1.5}
+.legacy .page-hero{padding-block:26px 28px;gap:18px;display:flex;align-items:center;text-align:left}
+.legacy .page-hero>div:not(.tool-icon-big){min-width:0}
+.legacy .tool-icon-big{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;flex:none}
+.legacy .tool-icon-big .ck-icon{width:27px;height:27px}
+.legacy .page-title,.legacy .about-title{font:700 clamp(28px,3vw,38px)/1.18 var(--ui);letter-spacing:-.038em;margin:0;text-wrap:balance}
+.legacy .page-title .serif,.legacy .about-title .serif{font:inherit;letter-spacing:inherit}
+.legacy .page-sub{line-height:1.55;font-size:16px;margin:3px 0 0;max-width:68ch;text-wrap:pretty}
+.legacy .main,.legacy .main-content{padding-block:0 20px}
+.legacy .main-content>.container-1140{width:100%;padding-inline:0}
+.legacy .main :is(.upload-zone,.drop-area),.legacy .main-content .upload-zone{max-width:100%;margin:0 auto 24px;padding:clamp(26px,4vw,48px) 16px;border-radius:14px;text-align:center}
+.legacy :is(.uz-title,.da-title){font:650 clamp(19px,2vw,23px)/1.32 var(--ui);letter-spacing:-.02em}
+.legacy :is(.da-icon,.uz-icon){margin:0 auto 14px;display:grid;place-items:center;width:48px;height:48px}
+.legacy :is(.da-icon,.uz-icon) .ck-icon{width:26px;height:26px}
+.legacy :is(.uz-btn,.da-btn,.btn-primary,.btn-success,.btn-download,.btn-protect,.btn-unlock,.btn-generate,.btn-red-full,.btn-green-full){font:600 16px/1.35 var(--ui);min-height:46px;max-width:100%;padding:12px 20px;border-radius:9px;white-space:normal}
+.legacy :is(.da-note,.uz-note,.uz-disclaimer,.da-sub,.uz-sub){line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.legacy :is(.settings-panel,.result-panel,.tool-workspace,.workspace,.file-panel){border-radius:14px;min-width:0;max-width:100%}
+.legacy :is(.result-panel,.file-panel,.workspace,.tool-workspace) :is(.file-name,.res-filename,.card-name){overflow-wrap:anywhere;min-width:0}
+.legacy :is(.action-bar,.panel-header,.result-actions,.file-info,.panel-actions){flex-wrap:wrap;gap:12px}
+.legacy :is(.action-bar,.panel-header,.result-actions,.file-info,.workspace,.main-content,.main)>*{min-width:0}
+.legacy :is(input:not([type=checkbox],[type=radio],[type=file],[type=color],[type=range]),select,textarea){max-width:100%;min-width:0}
+.legacy :is(input[type=text],input[type=password],input[type=number],select){min-height:44px}
+.legacy [role=button]{cursor:pointer}
+.legacy .eye-btn{min-width:36px;min-height:36px}
+.legacy .eye-btn svg{width:19px}
+.legacy .student-badge-hero,.legacy .tool-badge{letter-spacing:0;text-transform:none;line-height:1.4}
+.legacy .about-hero{padding-block:42px 24px}
+.legacy #unicode_text,.legacy #resultText,.legacy #mainText{line-height:1.7;font-family:var(--ui);font-size:17px}
+.legacy .toast{max-width:calc(100vw - 32px);white-space:normal;overflow-wrap:anywhere}
+.legacy .ck-wait #progressPct{display:none}
+.legacy .ck-wait #progressFill{animation:ck-progress 1.4s ease-in-out infinite alternate;width:35%!important}
+@keyframes ck-progress{from{transform:translateX(0)}to{transform:translateX(185%)}}
+.legacy .ck-note{padding:14px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.legacy #docPreview{overflow-wrap:anywhere}
+.legacy :is(.btn-reset,.btn-remove,.btn-clear,.tab-btn,.toggle-btn,.m-tab-btn){min-height:38px}
+.legacy .ck-foot{padding-inline:0}
+@media(max-width:800px){
+ .legacy .page-hero{padding-block:20px 24px;gap:12px;align-items:flex-start}
+ .legacy .tool-icon-big{width:40px;height:40px}
+ .legacy .tool-icon-big .ck-icon{width:22px;height:22px}
+ .legacy .page-sub{font-size:15px}
+ .legacy .main :is(.upload-zone,.drop-area),.legacy .main-content .upload-zone{padding:26px 14px}
+ .legacy :is(.action-bar,.result-actions,.settings-row,.panel-header,.main-tabs){flex-wrap:wrap}
+ .legacy :is(.workspace,.settings-panel,.result-panel,.tool-workspace,.file-panel,.action-bar){padding-inline:14px}
+ .legacy :is(.settings-row,.panel-header,.main-tabs,.action-bar)>*{min-width:0;max-width:100%}
+ .legacy :is(.form-input,.typing-input,select,textarea){font-size:16px}
+ .legacy .story-grid,.legacy .contact-grid{grid-template-columns:minmax(0,1fr)}
+ .legacy .page-title{font-size:28px}
+}
+@media(max-width:520px){
+ .legacy .tool-icon-big{display:none}
+ .legacy .breadcrumb{padding-top:14px}
+ .legacy .page-hero{display:block}
+ .legacy .main-content>.container-1140{padding-inline:0}
+ .legacy :is(.action-bar,.result-actions) button{width:100%;min-width:0;white-space:normal}
+ .legacy :is(.workspace,.ocr-workspace,.stats-bar,.form-grid,.settings-grid,.story-grid,.contact-grid,.seo-tools-grid){grid-template-columns:minmax(0,1fr)}
+ .legacy :is(.workspace,.ocr-workspace,.stats-bar){flex-wrap:wrap}
+ .legacy :is(.workspace,.ocr-workspace,.stats-bar)>*{min-width:0;max-width:100%}
+ .legacy .about-title{font-size:29px}
+ .legacy .settings-panel,.legacy .result-panel{padding:16px}
+ .legacy .uz-btn,.legacy .da-btn{padding:12px 15px}
+}

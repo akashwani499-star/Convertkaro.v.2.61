@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Protect PDF with Password — Convertkaro.in</title>
-<meta name="description" content="Add a strong password to your PDF files securely and for free.">
+<title>Protect PDF | ConvertKaro</title>
+<meta name="description" content="Add a password using our server.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <style>
 /* ── UI/UX FRAMEWORK ── */
@@ -132,42 +132,37 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { flex-direction:column-reverse; gap:12px; text-align:center;}
 }
 </style>
-</head>
-<body>
-<div class="toast" id="toast"></div>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
-<input type="file" id="pdfInput" accept=".pdf" onchange="handleFileSelect(this.files[0])">
+<input aria-label="Choose a PDF" type="file" id="pdfInput" accept=".pdf" onchange="handleFileSelect(this.files[0])">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="pdfInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Protect</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="pdfInput" tabindex="0" for="pdfInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Protect</label></nav></div></header>
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Protect PDF</strong>
 </div>
 
 <header class="page-hero container-1140">
-  <div class="tool-icon-big">🔒</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#lock-keyhole"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Protect PDF <span class="serif">add password</span></h1>
-    <p class="page-sub">Encrypt your PDF with a password to keep sensitive data safe. Fast and secure.</p>
+    <h1 class="page-title">Protect PDF</h1>
+    <p class="page-sub">Choose a password to protect a copy of your PDF.</p>
   </div>
 </header>
 
-<main class="main-content">
+<main id="ck-main" tabindex="-1" class="main-content">
   <div class="container-1140">
     
-    <label class="upload-zone" id="uploadArea" for="pdfInput">
-      <div class="uz-icon">📄</div>
+    <label role="button" data-picker="pdfInput" tabindex="0" class="upload-zone" id="uploadArea" for="pdfInput">
+      <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
       <div class="uz-title">Drop your PDF here</div>
       <div class="uz-sub">or click to select a file from your device</div>
       <div class="uz-btn">Choose PDF File</div>
@@ -182,9 +177,9 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
             <div class="file-name" id="fileNameBadge">document.pdf</div>
             <div class="file-meta" id="fileMetaBadge">0 KB</div>
           </div>
-          <span class="badge-success">✓ Loaded</span>
+          <span class="badge-success">Loaded</span>
         </div>
-        <button class="btn-ghost" onclick="location.reload()">✕ Remove</button>
+        <button class="btn-ghost" onclick="location.reload()">Remove</button>
       </div>
 
       <div class="pwd-area">
@@ -192,14 +187,14 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         <p class="pwd-sub">This password will be required to open and view the PDF.</p>
         
         <div class="pwd-input-wrap">
-          <input type="password" id="pdfPassword" class="pwd-input" placeholder="••••••••">
-          <button class="eye-btn" id="eyeIcon" onclick="togglePassword()">👁️</button>
+          <input aria-label="New PDF password" type="password" id="pdfPassword" class="pwd-input" placeholder="••••••••">
+          <button aria-label="Show password" class="eye-btn" id="eyeIcon" onclick="togglePassword()"></button>
         </div>
       </div>
 
       <div class="progress-wrap" id="progressWrap">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <div id="progressLbl" style="font-size: 14px; font-weight: 700; color: var(--ink);">Encrypting PDF via Server...</div>
+          <div id="progressLbl" role="status" aria-atomic="true" style="font-size: 14px; font-weight: 700; color: var(--ink);">Encrypting PDF via Server...</div>
           <div id="progressPct" style="font-size: 13px; font-weight: 800; color: var(--red);">0%</div>
         </div>
         <div style="width: 100%; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 8px;">
@@ -210,19 +205,19 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
       <div class="action-bar" id="actionBar">
         <button class="btn-primary" id="btnProtect" onclick="doProtect()">
-          🔒 Protect & Download
+          Protect & Download
         </button>
         <div style="font-size: 13px; color: var(--ink-3); font-weight: 500;">Ready to protect</div>
       </div>
     </div>
 
-    <div class="result-panel" id="resultPanel">
+    <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
       <div class="res-header">
-        <div class="res-title">✅ PDF Protected Successfully!</div>
+        <div class="res-title">PDF Protected Successfully!</div>
         <button class="btn-success" onclick="downloadResult()">⬇ Download PDF</button>
       </div>
       <div class="res-body">
-          <div style="font-size:40px;">📄</div>
+          <div style="font-size:40px;"></div>
           <div>
               <div id="resFilename" style="font-weight:800; font-size:18px; color: var(--ink);">protected_file.pdf</div>
               <div style="font-size:13px; color:var(--ink-3); font-weight:500; margin-top: 6px;">Locked securely with your password</div>
@@ -237,10 +232,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   <div class="other-tools container-1140">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="crop-pdf.html" class="mini-card"><div class="mini-icon">📐</div><div class="mini-name">Crop PDF</div><div class="mini-desc">Select and crop PDF areas</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="crop-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Crop PDF</div><div class="mini-desc">Select and crop PDF areas</div></a>
     </div>
   </div>
 
@@ -267,10 +262,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
 
 </main>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 let selectedFile = null;
@@ -326,12 +321,8 @@ async function doProtect() {
   actionBar.style.display = 'none';
   progressWrap.style.display = 'block';
 
-  // Visual feedback loader
-  let progress = 0;
-  const progressInterval = setInterval(() => {
-    progress += 8;
-    if(progress <= 90) setProgress(progress, "Encrypting PDF via Server...");
-  }, 100);
+  progressWrap.classList.add('ck-wait');
+  document.getElementById('progressLbl').textContent='Protecting your PDF on the server…';
 
   try {
     if (selectedFile.size > 15*1024*1024) throw Error("Maximum file size is 15 MB.");
@@ -350,9 +341,9 @@ async function doProtect() {
     const bytes = await response.arrayBuffer();
     resultBlob = new Blob([bytes], { type: 'application/pdf' });
     
-    clearInterval(progressInterval);
+    progressWrap.classList.remove('ck-wait');
     setProgress(100, "Encryption Complete!");
-    await new Promise(r => setTimeout(r, 400));
+    
 
     progressWrap.style.display = 'none';
     document.getElementById('protectWorkspace').style.display = 'none';
@@ -365,8 +356,8 @@ async function doProtect() {
     showToast("PDF Protected Successfully!", "success");
 
   } catch(err) {
-    clearInterval(progressInterval);
-    showToast(err.message, "error");
+    progressWrap.classList.remove('ck-wait');
+    showToast(err.name==="TypeError"?"Connection failed. Check your network and try again.":err.message, "error");
     btn.disabled = false;
     actionBar.style.display = 'flex';
     progressWrap.style.display = 'none';

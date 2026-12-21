@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crop PDF Tool — Convertkaro.in</title>
+<title>Crop PDF | ConvertKaro</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
 <script src="pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -50,44 +50,40 @@
 
 .fade-up { opacity: 1 !important; transform: none !important; }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<div class="toast" id="toast"></div>
-<input type="file" id="pdfInput" accept="application/pdf" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="initEditor(this.files[0])">
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
+<input aria-label="Choose a PDF" type="file" id="pdfInput" accept="application/pdf" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="initEditor(this.files[0])">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li>
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="pdfInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Crop</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="pdfInput" tabindex="0" for="pdfInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Crop</label></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <div class="breadcrumb">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Crop PDF</strong>
 </div>
 
 <div class="page-hero">
-  <div class="tool-icon-big">✂️</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#crop"/></svg></div>
   <div class="page-hero-text">
-    <h1 class="page-title">Crop PDF <span class="serif">Individually</span></h1>
+    <h1 class="page-title">Crop PDF</h1>
     <p class="page-sub">Switch pages, zoom to pinpoint, and crop. Your files never leave your browser.</p>
   </div>
 </div>
 
 <div class="main">
-  <label for="pdfInput" class="upload-zone" id="uploadArea" style="display: flex; flex-direction: column; align-items: center; cursor: pointer;">
-    <div class="uz-icon">📁</div>
+  <label role="button" data-picker="pdfInput" tabindex="0" for="pdfInput" class="upload-zone" id="uploadArea" style="display: flex; flex-direction: column; align-items: center; cursor: pointer;">
+    <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
     <div class="uz-title">Drop your PDF here</div>
     <div class="uz-sub">or click to select a file from your device</div>
     <div class="uz-btn">Select PDF File</div>
-    <div class="uz-note" style="margin-top:20px; font-size:12px; color:var(--ink-3);">🔒 Your file never leaves your device — 100% private</div>
+    <div class="uz-note" style="margin-top:20px; font-size:12px; color:var(--ink-3);">Your file never leaves your device</div>
   </label>
 
   <div id="cropWorkspace" class="crop-workspace-panel">
@@ -95,7 +91,7 @@
       <div class="panel-title">Editor Mode <span class="file-badge" id="fileNameBadge" style="background: var(--success-bg); color: var(--success); margin-left: 8px; padding: 4px 12px; border-radius: 99px;">document.pdf</span></div>
       <div style="display:flex; gap:12px;">
         <button class="btn-ghost-sm" onclick="applyToAll()" style="font-size: 12px; font-weight: 600;">Apply current crop to all pages</button>
-        <button class="btn-ghost-sm" onclick="location.reload()" style="font-size: 12px; font-weight: 600;">✕ Reset</button>
+        <button class="btn-ghost-sm" onclick="location.reload()" style="font-size: 12px; font-weight: 600;">Reset</button>
       </div>
     </div>
 
@@ -107,7 +103,7 @@
           <button class="zoom-btn" onclick="adjustZoom(-0.1)">−</button>
           <div class="zoom-val" id="zoomVal">100%</div>
           <button class="zoom-btn" onclick="adjustZoom(0.1)">+</button>
-          <button class="zoom-btn" onclick="resetZoom()" title="Fit to screen">⛶</button>
+          <button class="zoom-btn" onclick="resetZoom()" title="Fit to screen"></button>
         </div>
         <div class="canvas-container">
           <div class="canvas-wrapper" id="canvasWrapper">
@@ -119,7 +115,7 @@
 
     <div class="editor-footer">
       <div style="font-size: 13px; color: var(--ink-3); font-weight: 500;">Select area and download. Pages with green tags are customized.</div>
-      <button id="btnCrop" class="btn-dl-crop" onclick="generateFinalPDF()">✂️ Download Cropped PDF</button>
+      <button id="btnCrop" class="btn-dl-crop" onclick="generateFinalPDF()">Download Cropped PDF</button>
     </div>
   </div>
 
@@ -148,22 +144,22 @@
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
       <a href="split-pdf.html" class="mini-card">
-        <div class="mini-icon">✂️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Split PDF</div>
         <div class="mini-desc">Break a PDF into separate files</div>
       </a>
       <a href="merge-pdf.html" class="mini-card">
-        <div class="mini-icon">🔗</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Merge PDF</div>
         <div class="mini-desc">Combine multiple PDFs into one</div>
       </a>
       <a href="compress-pdf.html" class="mini-card">
-        <div class="mini-icon">📦</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">Compress PDF</div>
         <div class="mini-desc">Reduce PDF file size instantly</div>
       </a>
       <a href="pdf-to-image.html" class="mini-card">
-        <div class="mini-icon">🖼️</div>
+        <div class="mini-icon"></div>
         <div class="mini-name">PDF to Image</div>
         <div class="mini-desc">Convert PDF pages to JPG/PNG</div>
       </a>
@@ -172,10 +168,11 @@
 
 </div>
 
-<footer>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';

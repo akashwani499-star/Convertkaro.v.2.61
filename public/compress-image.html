@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photo & Sign Compressor — Convertkaro.in</title>
-<meta name="description" content="Crop, resize, and compress passport photos or signatures to exact KB size for online forms.">
+<title>Photo & Sign Compressor | ConvertKaro</title>
+<meta name="description" content="Crop photos or signatures and set a size limit.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
@@ -142,46 +142,41 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   footer { flex-direction:column-reverse; gap:12px; text-align:center;}
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp" style="display: none;" onchange="handleFileSelect(this)">
+<input aria-label="Choose a file" type="file" id="fileInput" accept="image/jpeg, image/png, image/webp" style="display: none;" onchange="handleFileSelect(this)">
 
-<nav>
-  <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
     <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
     <div class="logo-name">Convertkaro<span>.in</span></div>
   </a>
-  <ul class="nav-links">
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="index.html#how">How it works</a></li> 
-    <li><a href="index.html#about">About</a></li>
-  </ul>
-  <label for="fileInput" class="nav-cta" style="cursor:pointer;">Upload Photo</label>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="nav-cta" style="cursor:pointer;">Upload Photo</label></nav></div></header>
 
 <div class="breadcrumb container-1140">
   <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Photo Compressor</strong>
 </div>
 
 <header class="page-hero container-1140">
-  <div class="tool-icon-big">📸</div>
+  <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#image-up"/></svg></div>
   <div class="page-hero-text">
-    <div class="student-badge-hero">👨‍🎓 Govt. Job & College Forms</div>
-    <h1 class="page-title">Photo & Sign <span class="serif">Compressor</span></h1>
-    <p class="page-sub">Crop, resize, and compress passport photos or signatures to exact KB size for online forms.</p>
+    <div class="student-badge-hero">Govt. Job & College Forms</div>
+    <h1 class="page-title">Photo & Sign Compressor</h1>
+    <p class="page-sub">Crop and resize a photo or signature for an online form. Set the dimensions and target size.</p>
   </div>
 </header>
 
-<main class="main-content">
+<main id="ck-main" tabindex="-1" class="main-content">
   
   <div class="container-1140">
-    <label for="fileInput" class="upload-zone" id="uploadZone">
-      <div class="uz-icon">📸</div>
+    <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="upload-zone" id="uploadZone">
+      <div class="uz-icon"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#upload"/></svg></div>
       <div class="uz-title">Upload Photo or Signature</div>
       <div class="uz-sub">Accepts JPG, PNG, WEBP files</div>
       <div class="uz-btn">Choose Image</div>
-      <div class="uz-disclaimer" style="margin-top: 16px; font-size: 12px; color: var(--ink-3);">🔒 Processed locally. Your files stay on your device.</div>
+      <div class="uz-disclaimer" style="margin-top: 16px; font-size: 12px; color: var(--ink-3);">Processed locally. Your files stay on your device.</div>
     </label>
 
     <div class="editor-zone" id="editorZone">
@@ -189,15 +184,15 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         
         <div class="editor-sidebar">
           <div class="panel-header">
-            <h3>Fix Settings</h3>
-            <button class="btn-crop-manual" onclick="openCropModal()">✂️ Crop Manual</button>
+            <h3>Image settings</h3>
+            <button class="btn-crop-manual" onclick="openCropModal()">Crop Manual</button>
           </div>
 
           <div class="sg-box">
             <label class="sg-label">Width & Height (Pixels)</label>
             <div class="wh-grid">
-              <input type="number" id="inputWidth" class="wh-input" placeholder="Width" onchange="applyDimensions()">
-              <input type="number" id="inputHeight" class="wh-input" placeholder="Height" onchange="applyDimensions()">
+              <input aria-label="Width" type="number" id="inputWidth" class="wh-input" placeholder="Width" onchange="applyDimensions()">
+              <input aria-label="Height" type="number" id="inputHeight" class="wh-input" placeholder="Height" onchange="applyDimensions()">
             </div>
             <div class="sg-hint">Standard Passport: 350 x 450 | Sign: 250 x 100</div>
           </div>
@@ -207,7 +202,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
               <span class="sg-label" style="margin:0;">Target Size (Compression)</span>
               <span class="target-size-val"><span id="targetKBLabel">50.0</span> KB</span>
             </div>
-            <input type="range" id="kbSlider" min="10" max="500" value="50" oninput="updateSliderLabel(this.value)" onchange="processLivePreview()">
+            <input aria-label="Target size in KB" type="range" id="kbSlider" min="10" max="500" value="50" oninput="updateSliderLabel(this.value)" onchange="processLivePreview()">
             <div class="sg-hint">Slide left for lower KB (decreases quality)</div>
           </div>
 
@@ -219,7 +214,7 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
         <div class="editor-main">
           <div class="panel-header">
             <h3>Live Preview</h3>
-            <button class="btn-text-close" onclick="resetCompressor()">✕ Close</button>
+            <button class="btn-text-close" onclick="resetCompressor()">Close</button>
           </div>
 
           <div class="live-preview-box">
@@ -235,10 +230,10 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   <div class="other-tools container-1140">
     <div class="other-title">Other free tools</div>
     <div class="tools-mini-grid">
-      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
-      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
-      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
-      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon">🔒</div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="protect-pdf.html" class="mini-card"><div class="mini-icon"></div><div class="mini-name">Protect PDF</div><div class="mini-desc">Add a password to your PDF</div></a>
     </div>
   </div>
 
@@ -272,14 +267,14 @@ footer { border-top:1px solid var(--border); background:var(--white); padding:32
   </div>
   <div class="crop-actions">
     <button class="btn-modal-cancel" onclick="closeCropModal()">Cancel</button>
-    <button class="btn-modal-apply" onclick="applyCropModal()">✅ Apply Crop</button>
+    <button class="btn-modal-apply" onclick="applyCropModal()">Apply Crop</button>
   </div>
 </div>
 
-<footer>
-  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
-  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
-</footer>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 <script>
 // ── COMPRESSOR LOGIC ──

@@ -9,7 +9,7 @@
     <meta name="keywords" content="about convertkaro, free pdf tools, online image compressor, hindi font converter, contact convertkaro, merge pdf, split pdf">
     
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
 
     <style>
         /* ── UI/UX FRAMEWORK ── */
@@ -96,29 +96,21 @@
             .footer-inner { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
         }
     </style>
-</head>
-<body>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
+<body class="legacy">
 
-<nav>
-    <div class="nav-inner container-1140">
-        <a href="index.html" class="logo">
+<a href="#ck-main" class="ck-skip">Skip to content</a>
+<header class="ck-bar"><div class="ck-inner"><a href="index.html" class="logo">
             <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
             <div class="logo-name">Convertkaro<span>.in</span></div>
         </a>
-        <ul class="nav-links">
-            <li><a href="index.html#tools">Tools</a></li>
-            <li><a href="index.html#how">How it works</a></li>
-            <li><a href="about.html" class="active">About Us</a></li>
-        </ul>
-        <div class="nav-right">
-            <a href="index.html#tools" class="nav-cta">Explore Tools</a>
-        </div>
-    </div>
-</nav>
+<button class="ck-toggle" type="button" hidden aria-expanded="false" aria-controls="ck-links"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#menu"/></svg> Menu</button>
+<nav id="ck-links" aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="mailto:support@convertkaro.in?subject=ConvertKaro%20feedback">Feedback</a><a href="index.html#tools" class="nav-cta">Explore Tools</a></nav></div></header>
+<main id="ck-main" tabindex="-1">
 
 <header class="about-hero container-1140">
     <span class="about-eyebrow">Our Mission</span>
-    <h1 class="about-title">Digital utility tools should be<br><span class="serif">simple, fast, & free.</span></h1>
+    <h1 class="about-title">About <span class="serif">ConvertKaro</span></h1>
     <p class="about-subtitle">We are building the ultimate everyday toolkit for students, DTP operators, and professionals across India. No forced sign-ups. No hidden paywalls.</p>
 </header>
 
@@ -130,7 +122,7 @@
         <div class="story-text">
             <h2>The Convertkaro Story</h2>
             <p>Convertkaro was born out of everyday digital frustration. Whether you are a student trying to <strong>compress a photo and signature</strong> for a government exam, or a professional needing to <strong>merge PDF files</strong> securely, the tools available online were either cluttered with ads or demanded expensive subscriptions.</p>
-            <p>Founded by <strong>Akash Sahu</strong>, a design professional based in Kanpur, India, Convertkaro.in was built to solve these exact roadblocks. Our platform provides high-quality, fully accurate utility tools—including an advanced <strong>Hindi Font Converter (Unicode to Kruti Dev / 4CGandhi)</strong> crafted specifically for local publishers and typists.</p>
+            <p>Founded by <strong>Akash Sahu</strong>, a design professional based in Kanpur, India, Convertkaro.in was built to solve these exact roadblocks. Our platform provides high-quality, browser-based utility tools—including an advanced <strong>Hindi Font Converter (Unicode to Kruti Dev / 4CGandhi)</strong> crafted specifically for local publishers and typists.</p>
             <p>Page editing runs in the browser. Protect and Unlock send the PDF and password to our server for processing. External services have their own privacy policies.</p>
         </div>
     </div>
@@ -143,17 +135,17 @@
     </div>
     <div class="contact-grid">
         <div class="contact-card">
-            <div class="cc-icon">📍</div>
+            <div class="cc-icon"></div>
             <h3>Location</h3>
             <p>Kanpur, India</p>
         </div>
         <div class="contact-card">
-            <div class="cc-icon">✉️</div>
+            <div class="cc-icon"></div>
             <h3>Email Us</h3>
             <p><a href="mailto:support@convertkaro.in">support@convertkaro.in</a></p>
         </div>
         <div class="contact-card">
-            <div class="cc-icon">📞</div>
+            <div class="cc-icon"></div>
             <h3>Call Us</h3>
             
         </div>
@@ -182,12 +174,11 @@
     </div>
 </section>
 
-<footer>
-    <div class="footer-inner container-1140" style="padding-left: 0; padding-right: 0;">
-        <div class="ft-india">Made with <span>♥</span> in India <small>IN</small></div>
-        <div>© 2026 Convertkaro.in — All rights reserved.</div>
-    </div>
-</footer>
+</main>
+<footer class="ck-foot" id="about"><div class="ck-inner">
+<span>© ConvertKaro.in · Made in India</span><a href="index.html#tools">All tools</a>
+<a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
+<a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
 </body>
 </html>
