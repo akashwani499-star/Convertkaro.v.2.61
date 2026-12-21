@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Convert Unicode to Krutidev & 4CGandhi | Hindi Font Converter</title>
+    <meta name="description" content="Free online Hindi font converter. Convert Unicode (Mangal) to Kruti Dev, 4CGandhi, and vice versa instantly with 100% accuracy.">
+    <meta name="keywords" content="convert unicode to krutidev, convert unicode to 4cgandhi, convert 4cghandi to krutidev, convert krutidev to 4cgandhi, hindi font converter, mangal to krutidev">
+    
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <script src="converter_files/converter.js"></script>    
+    <script src="converter_files/converter3.js"></script>   
+
+    <style>
+        /* ── UI/UX FRAMEWORK (CONVERTKARO THEME) ── */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        :root { 
+            --bg: #f8f7f4; --white: #ffffff; --red: #e02b20; --red-hover: #c4231a; 
+            --red-light: rgba(224,43,32,0.06); --ink: #141414; --ink-2: #3d3d3d; 
+            --ink-3: #888; --border: #e4e2dc; --success: #2d8a4e; 
+        }
+        body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+
+        .container-1140 { max-width: 1140px; margin: 0 auto; padding: 0 48px; width: 100%; }
+
+        /* ── NAV BAR ── */
+        nav { position: fixed; top:0; left:0; right:0; z-index:100; height:68px; background:rgba(248,247,244,0.95); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 48px; }
+        .logo { display:flex; align-items:center; gap:9px; text-decoration:none; } 
+        .logo-mark { width:28px; height:28px; border-radius:6px; overflow:hidden; display:grid; place-items:center; } 
+        .logo-mark img { width:100%; height:100%; object-fit:cover; }
+        .logo-name { font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-0.3px; } 
+        .logo-name span { color:var(--red); }
+
+        /* ── HERO ── */
+        .page-hero { padding: 120px 0 32px 0; display: flex; align-items: center; gap: 20px; }
+        .tool-icon-big { width: 64px; height: 64px; border-radius: 16px; background: var(--red-light); border: 1px solid rgba(224,43,32,0.15); display: grid; place-items: center; font-size: 28px; flex-shrink: 0; }
+        .page-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; color: var(--ink); display: flex; align-items: center; gap: 8px;} 
+        .page-title .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--red); font-size: 36px; letter-spacing: 0;}
+
+        /* ── SIDE-BY-SIDE UI ── */
+        .sbs-container {
+            border: 1px solid var(--red);
+            border-radius: 8px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            /* Removed bottom margin to keep Swap CTA close */
+        }
+
+        .sbs-header-row { display: flex; background: var(--red); color: white; border-radius: 7px 7px 0 0; }
+        .sbs-header-cell { flex: 1; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
+        .sbs-header-cell:first-child { border-right: 1px solid rgba(255,255,255,0.3); }
+
+        .icon-btn { background: transparent; border: none; color: white; cursor: pointer; display: flex; padding: 4px; border-radius: 4px; transition: 0.2s; }
+        .icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .sbs-body-row { display: flex; }
+        .sbs-textarea-wrap { flex: 1; display: flex; flex-direction: column; }
+        .sbs-textarea-wrap:first-child { border-right: 1px solid var(--border); }
+
+        .sbs-textarea {
+            width: 100%; min-height: 350px; border: none; padding: 20px; 
+            resize: vertical; /* Properly enables vertical resizing */
+            display: block; outline: none; font-family: inherit; font-size: 15px; line-height: 1.6; color: var(--ink); background: transparent;
+        }
+        .legacy-font { font-family: 'Kruti Dev 010', sans-serif; font-size: 22px; }
+
+        /* ── FOOTER ACTIONS (INSIDE BOX) ── */
+        .sbs-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; border-top: 1px solid var(--border); background: #fbfbfb; border-radius: 0 0 8px 8px;
+        }
+
+        .footer-left { display: flex; gap: 12px; align-items: center; }
+
+        .btn-convert {
+            background: var(--red); color: white; border: none; padding: 12px 28px;
+            border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .btn-convert:hover { background: var(--red-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(224,43,32,0.2); }
+
+        .btn-copy-cta {
+            background: var(--white); color: var(--ink-2); border: 1px solid var(--border); 
+            padding: 11px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; 
+            cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-copy-cta:hover { border-color: var(--ink); color: var(--ink); }
+
+        .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .warning-label { font-size: 11px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; margin-right: 4px; }
+
+        /* Animated Toggle */
+        .toggle-container {
+            display: flex; background: #eeeeee; border-radius: 30px; position: relative; padding: 3px; border: 1px solid #ddd; width: 220px;
+        }
+        .toggle-bg {
+            position: absolute; top: 3px; bottom: 3px; width: 50%; 
+            background: var(--white); border-radius: 26px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;
+        }
+        .toggle-btn {
+            flex: 1; background: transparent; border: none; padding: 8px;
+            font-size: 12px; font-weight: 700; color: var(--ink-3); cursor: pointer;
+            position: relative; z-index: 2; transition: 0.3s; text-align: center;
+        }
+        .toggle-btn.active { color: var(--red); }
+
+        /* ── SWAP CTA (OUTSIDE BOX) ── */
+        .swap-outside-wrap { display: flex; justify-content: flex-end; margin-top: 16px; margin-bottom: 40px; }
+        
+        .btn-swap-outside {
+            background: var(--white); border: 1px solid var(--border); color: var(--ink-2); font-family: inherit;
+            font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; cursor: pointer;
+            display: flex; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .btn-swap-outside:hover {
+            border-color: var(--red); color: var(--red); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(224,43,32,0.08);
+        }
+
+        /* ── SEO TEXT SECTION ── */
+        .seo-section { margin-top: 20px; padding-top: 40px; border-top: 1px solid var(--border); color: var(--ink-2); line-height: 1.7; }
+        .seo-section h2 { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.5px;}
+        .seo-section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin: 32px 0 12px 0; letter-spacing: -0.3px;}
+        .seo-section p { font-size: 15px; margin-bottom: 16px; }
+
+        .toast { position:fixed; bottom:28px; right:28px; z-index:9999; background:var(--ink); color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; font-weight:600; opacity:0; transition:0.3s; pointer-events:none; }
+        .toast.show { opacity:1; transform:translateY(-10px); }
+
+        footer { border-top:1px solid var(--border); padding:32px 48px; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); margin-top: 40px; }
+
+        @media(max-width: 900px){
+            .sbs-body-row { flex-direction: column; }
+            .sbs-textarea-wrap:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+            .sbs-footer { flex-direction: column; align-items: stretch; gap: 24px; }
+            .footer-left { flex-direction: column; width: 100%; }
+            .btn-convert, .btn-copy-cta { width: 100%; justify-content: center; }
+            .footer-right { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+    <div class="container-1140" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <a href="index.html" class="logo">
+            <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
+            <div class="logo-name">Convertkaro<span>.in</span></div>
+        </a>
+        <div style="font-size: 13px; font-weight: 500; color: var(--ink-3);">Hindi Font Engine V2.0</div>
+    </div>
+</nav>
+
+<header class="page-hero container-1140">
+    <div class="tool-icon-big">📝</div>
+    <div class="page-hero-text">
+        <h1 class="page-title">Hindi Font <span class="serif">Converter</span></h1>
+        <p class="page-sub">Convert Unicode to 4CGandhi & Kruti Dev instantly with 100% accuracy.</p>
+    </div>
+</header>
+
+<main class="main-content container-1140">
+    
+    <div class="sbs-container">
+        <div class="sbs-header-row">
+            <div class="sbs-header-cell">
+                <span id="label_left">Unicode</span>
+                <button class="icon-btn" onclick="clearBoxes()" title="Clear Text"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg></button>
+            </div>
+            <div class="sbs-header-cell">
+                <span id="label_right">4CGandhi</span>
+            </div>
+        </div>
+
+        <div class="sbs-body-row">
+            <div class="sbs-textarea-wrap"><textarea id="unicode_text" class="sbs-textarea" placeholder="Type Unicode (Mangal) here..."></textarea></div>
+            <div class="sbs-textarea-wrap"><textarea id="legacy_text" class="sbs-textarea legacy-font" placeholder="Result will appear here..."></textarea></div>
+        </div>
+
+        <div class="sbs-footer">
+            
+            <div class="footer-left">
+                <button class="btn-convert" onclick="executeConversion()">Convert Text</button>
+                <button class="btn-copy-cta" onclick="copyResult()">📋 Copy Result</button>
+            </div>
+            
+            <div class="footer-right">
+                <span class="warning-label">⚠️ check font direction before convert</span>
+                <div class="toggle-container">
+                    <div class="toggle-bg" id="toggle_bg"></div>
+                    <button class="toggle-btn active" onclick="setTargetFont(0, '4CGandhi')">4CGandhi</button>
+                    <button class="toggle-btn" onclick="setTargetFont(1, 'Kruti Dev')">Kruti Dev</button>
+                </div>
+            </div>
+            
+        </div>
+    </div> <div class="swap-outside-wrap">
+        <button class="btn-swap-outside" title="Convert 4CGandhi to Krutidev" onclick="toggleDirection()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 10v12M11 18l-4 4-4-4M17 14V2M13 6l4-4 4 4"/></svg>
+            <span>Swap Direction</span>
+        </button>
+    </div>
+
+    <div class="seo-section">
+        <h2>Free Online Hindi Font Converter</h2>
+        <p>Welcome to Convertkaro's official font conversion engine. Whether you are a DTP operator, an editor, or working in print media, our tool ensures your Hindi text is converted instantly without any broken characters or missing matras.</p>
+        
+        <h3>Convert Unicode to Krutidev</h3>
+        <p>Easily transform your Google Input, Mangal, or any Unicode Hindi text directly into the Kruti Dev 010 format. Just paste your text in the left box, ensure 'Kruti Dev' is selected, and click Convert Text.</p>
+
+        <h3>Convert Unicode to 4CGandhi</h3>
+        <p>Many newspapers and publishing houses require the 4CGandhi font. You can accurately <strong>convert Unicode to 4CGandhi</strong> using this tool without needing third-party desktop software.</p>
+
+        <h3>Convert 4CGandhi to Krutidev & Convert Krutidev to 4CGandhi</h3>
+        <p>If you need to switch between legacy formats, you can easily <strong>convert 4cghandi to krutidev</strong> or <strong>convert krutidev to 4cgandhi</strong>. To do this, simply use the 'Swap Direction' button to convert your legacy font into Unicode first, and then convert that Unicode back into your final desired font.</p>
+    </div>
+
+</main>
+
+<footer>
+    <div>© 2026 Convertkaro.in — All rights reserved.</div>
+</footer>
+
+<script>
+    let currentMode = 'U2L'; 
+    let currentFont = '4CGandhi'; 
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function clearBoxes() { document.getElementById('unicode_text').value = ''; document.getElementById('legacy_text').value = ''; }
+
+    function copyResult() {
+        const rightBoxId = currentMode === 'U2L' ? 'legacy_text' : 'unicode_text';
+        const txt = document.getElementById(rightBoxId);
+        if(!txt.value.trim()) {
+            showToast('Box is empty!');
+            return;
+        }
+        txt.select(); document.execCommand('copy');
+        showToast('Text copied to clipboard!');
+    }
+
+    function setTargetFont(index, fontName) {
+        currentFont = fontName;
+        document.getElementById('toggle_bg').style.transform = `translateX(${index * 100}%)`;
+        const btns = document.querySelectorAll('.toggle-btn');
+        btns.forEach(b => b.classList.remove('active'));
+        btns[index].classList.add('active');
+        updateLabels();
+    }
+
+    function toggleDirection() {
+        currentMode = (currentMode === 'U2L') ? 'L2U' : 'U2L';
+        const leftBox = document.querySelector('.sbs-textarea-wrap:first-child textarea');
+        const rightBox = document.querySelector('.sbs-textarea-wrap:last-child textarea');
+        let tempVal = leftBox.value; leftBox.value = rightBox.value; rightBox.value = tempVal;
+
+        if (currentMode === 'U2L') {
+            leftBox.id = 'unicode_text'; leftBox.classList.remove('legacy-font');
+            rightBox.id = 'legacy_text'; rightBox.classList.add('legacy-font');
+        } else {
+            leftBox.id = 'legacy_text'; leftBox.classList.add('legacy-font');
+            rightBox.id = 'unicode_text'; rightBox.classList.remove('legacy-font');
+        }
+        updateLabels();
+    }
+
+    function updateLabels() {
+        if (currentMode === 'U2L') {
+            document.getElementById('label_left').innerText = "Unicode";
+            document.getElementById('label_right').innerText = currentFont;
+        } else {
+            document.getElementById('label_left').innerText = currentFont;
+            document.getElementById('label_right').innerText = "Unicode";
+        }
+    }
+
+    function executeConversion() {
+        try {
+            if (currentMode === 'U2L') {
+                if (currentFont === '4CGandhi') { Convert_to_4CGandhi(); } 
+                else { Convert_to_Kritidev_010(); }
+            } else {
+                if (currentFont === '4CGandhi') { convert_to_unicode(); } 
+                else { convert_to_unicode2(); }
+            }
+            showToast('Conversion Successful!');
+        } catch(e) { showToast('Error in conversion script'); }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protect PDF with Password — Convertkaro.in</title>
+<meta name="description" content="Add a strong password to your PDF files securely and for free.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ── UI/UX FRAMEWORK ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+:root { --bg: #f8f7f4; --white: #ffffff; --red: #e02b20; --red-hover: #c4231a; --red-light: rgba(224,43,32,0.07); --ink: #141414; --ink-2: #3d3d3d; --ink-3: #888; --border: #e4e2dc; --success: #2d8a4e; --success-bg: #edf7f1; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;}
+
+/* ── LAYOUT ── */
+.container-1140 { max-width: 1140px; margin: 0 auto; padding: 0 48px; width: 100%; box-sizing: border-box; }
+
+/* ── NAV BAR ── */
+nav { position: fixed; top:0; left:0; right:0; z-index:100; height:68px; background:rgba(248,247,244,0.92); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 48px; }
+.logo { display:flex; align-items:center; gap:9px; text-decoration:none; } 
+.logo-mark img { width:32px; height:32px; object-fit:cover; border-radius:8px; }
+.logo-name { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-0.4px; } 
+.logo-name span { color:var(--red); }
+.nav-links { display:flex; gap:32px; list-style:none; } 
+.nav-links a { font-size:14px; font-weight:500; color:var(--ink-3); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--ink); }
+.nav-cta { background:var(--red); color:#fff; font-size:13px; font-weight:700; padding:10px 20px; border-radius:10px; cursor:pointer; text-decoration:none; transition: 0.2s; border:none; display:inline-flex; align-items:center;}
+.nav-cta:hover { background:var(--red-hover); transform:translateY(-1px); }
+
+/* ── HERO SECTION (LEFT ALIGNED) ── */
+.breadcrumb { padding-top: 100px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.breadcrumb a { color: var(--ink-3); text-decoration: none; transition: 0.2s; }
+.breadcrumb a:hover { color: var(--red); }
+.breadcrumb strong { color: var(--ink-2); font-weight: 600; }
+
+.page-hero { padding: 24px 0 48px; display: flex; align-items: center; gap: 24px; text-align: left; }
+.tool-icon-big { width: 72px; height: 72px; border-radius: 18px; background: var(--red-light); border: 1.5px solid rgba(224,43,32,0.2); display: grid; place-items: center; font-size: 34px; flex-shrink: 0; }
+.page-hero-text { display: flex; flex-direction: column; }
+.page-title { font-size: 38px; font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 8px; } 
+.page-title .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--red); }
+.page-sub { font-size:16px; color:var(--ink-3); max-width: 580px; line-height: 1.5; margin: 0; }
+
+/* ── UPLOAD ZONE (FULL WIDTH ALIGNED) ── */
+.main-content { padding-bottom: 80px; }
+input[type="file"] { display:none; }
+.upload-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 40px; text-align: center; cursor: pointer; background: var(--white); border: 2px dashed var(--border); border-radius: 24px; transition: 0.2s; width: 100%; margin-bottom: 48px; box-sizing: border-box; box-shadow: 0 10px 40px rgba(0,0,0,0.02);}
+.upload-zone:hover { border-color: var(--red); background: var(--red-light); }
+.uz-icon { font-size:40px; margin-bottom:16px; }
+.uz-title { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.uz-sub { font-size:14px; color:var(--ink-3); margin-bottom:24px; }
+.uz-btn { background:var(--red); color:#fff; font-size:14px; font-weight:700; padding:12px 28px; border-radius:12px; pointer-events: none; }
+.uz-disclaimer { font-size:12px; color:var(--ink-3); margin-top:20px; font-weight:500; display:flex; align-items:center; gap:6px; }
+
+/* ── WORKSPACE PANELS (FULL WIDTH ALIGNED) ── */
+.tool-workspace { width: 100%; margin-bottom: 48px; background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.02); display: none; box-sizing: border-box;}
+.panel-header { padding: 20px 28px; border-bottom: 1.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.file-badge-wrap { display: flex; align-items: center; gap: 12px; }
+.file-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+.file-meta { font-size: 12px; font-weight: 500; color: var(--ink-3); margin-top: 2px; }
+.badge-success { background: var(--success-bg); color: var(--success); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase;}
+.btn-ghost { background: transparent; border: 1.5px solid var(--border); padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-2); transition: 0.2s; font-family: inherit;}
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Password Area */
+.pwd-area { padding: 56px 20px; text-align: center; background: var(--bg); border-bottom: 1.5px solid var(--border); }
+.pwd-title { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.pwd-sub { font-size: 14px; color: var(--ink-3); margin-bottom: 32px; }
+.pwd-input-wrap { position: relative; max-width: 340px; margin: 0 auto; }
+.pwd-input { width: 100%; padding: 16px 56px 16px 24px; font-size: 18px; font-weight: 600; border: 2px solid var(--border); border-radius: 14px; outline: none; font-family: monospace; letter-spacing: 3px; color: var(--ink); transition: 0.2s; box-sizing: border-box;}
+.pwd-input:focus { border-color: var(--red); box-shadow: 0 4px 20px rgba(224,43,32,0.1); }
+.eye-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; opacity: 0.5; transition: 0.2s; }
+.eye-btn:hover { opacity: 1; }
+
+/* Progress & Action */
+.progress-wrap { padding: 24px 28px; border-bottom: 1.5px solid var(--border); display: none;}
+.action-bar { padding: 24px 28px; display: flex; align-items: center; gap: 16px; background: var(--white); }
+.btn-primary { background: var(--red); color: white; border: none; padding: 16px 36px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-family: inherit;}
+.btn-primary:hover { background: var(--red-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(224,43,32,0.25); }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none;}
+
+/* Result Panel */
+.result-panel { width: 100%; margin-bottom: 48px; background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; overflow: hidden; display: none; box-shadow: 0 10px 40px rgba(0,0,0,0.02); box-sizing: border-box;}
+.res-header { padding: 24px 28px; background: var(--success-bg); border-bottom: 1px solid rgba(45,138,78,.15); display: flex; align-items: center; justify-content: space-between; }
+.res-title { font-size: 16px; font-weight: 800; color: var(--success); display: flex; align-items: center; gap: 8px; }
+.btn-success { background: var(--success); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; padding: 14px 28px; border: none; border-radius: 12px; cursor: pointer; transition: 0.2s;}
+.btn-success:hover { background: #236e3d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,138,78,0.25);}
+.res-body { padding: 32px 28px; display: flex; align-items:center; gap: 20px; border-bottom: 1.5px solid var(--border); }
+.res-footer { padding: 20px 28px; background: var(--bg);}
+
+/* ── OTHER TOOLS & HOW TO ── */
+.other-tools { margin-bottom:48px; width: 100%; box-sizing: border-box;}
+.other-title { font-size:20px; font-weight:800; letter-spacing:-0.5px; color:var(--ink); margin-bottom:20px; }
+.tools-mini-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.mini-card { background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:20px; text-decoration:none; display:block; transition:all .25s; box-sizing: border-box; }
+.mini-card:hover { border-color:var(--red); transform:translateY(-3px); box-shadow:0 8px 24px rgba(224,43,32,0.08); }
+.mini-icon { font-size:24px; margin-bottom:12px; }
+.mini-name { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+.mini-desc { font-size:13px; color:var(--ink-3); line-height:1.4; margin: 0; }
+
+.how-section { background:var(--white); border:1.5px solid var(--border); border-radius:24px; padding:48px; margin-bottom:48px; box-sizing: border-box; width: 100%;}
+.how-title { font-size:22px; font-weight:800; letter-spacing:-0.5px; color:var(--ink); margin-bottom:32px; }
+.how-title .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--red); }
+.how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.how-step { text-align:center; }
+.how-num { width:44px; height:44px; border-radius:12px; background:var(--red-light); border:1.5px solid rgba(224,43,32,.2); display:grid; place-items:center; margin:0 auto 16px; font-family:'Instrument Serif',serif; font-style:italic; font-size:20px; color:var(--red); }
+.how-step-title { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:8px; }
+.how-step-desc { font-size:13px; color:var(--ink-3); line-height:1.6; margin: 0; }
+
+/* ── FOOTER ── */
+footer { border-top:1px solid var(--border); background:var(--white); padding:32px 48px; display:flex; justify-content:space-between; align-items:center; width: 100%; box-sizing: border-box;}
+.ft-copy { font-size:13px; color:var(--ink-3); }
+.ft-india { font-size:13px; color:var(--ink-3); font-weight:500; }
+.ft-india span { color:var(--red); }
+
+/* ── TOAST ── */
+.toast { position:fixed; bottom:28px; right:28px; z-index:9999; background:var(--ink); color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.15); transform:translateY(80px); opacity:0; transition:all .3s ease; }
+.toast.show { transform:translateY(0); opacity:1; }
+.toast.success { background:var(--success); }
+.toast.error { background:#c4231a; }
+
+@media(max-width:768px){ 
+  .breadcrumb, .page-hero, .main-content { padding-left: 20px; padding-right: 20px; }
+  nav, footer { padding: 0 20px; }
+  .nav-links { display: none; }
+  .page-title { font-size: 28px; }
+  .tools-mini-grid { grid-template-columns:repeat(2,1fr); }
+  .how-steps { grid-template-columns:1fr; }
+  .res-header { flex-direction: column; gap: 16px; text-align: center; }
+  footer { flex-direction:column-reverse; gap:12px; text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<input type="file" id="pdfInput" accept=".pdf" onchange="handleFileSelect(this.files[0])">
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark"><img src="favicon.ico" alt="Convertkaro"></div>
+    <div class="logo-name">Convertkaro<span>.in</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#tools">Tools</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <label for="pdfInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF & Protect</label>
+</nav>
+
+<div class="breadcrumb container-1140">
+  <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Protect PDF</strong>
+</div>
+
+<header class="page-hero container-1140">
+  <div class="tool-icon-big">🔒</div>
+  <div class="page-hero-text">
+    <h1 class="page-title">Protect PDF <span class="serif">add password</span></h1>
+    <p class="page-sub">Encrypt your PDF with a password to keep sensitive data safe. Fast and secure.</p>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="container-1140">
+    
+    <label class="upload-zone" id="uploadArea" for="pdfInput">
+      <div class="uz-icon">📄</div>
+      <div class="uz-title">Drop your PDF here</div>
+      <div class="uz-sub">or click to select a file from your device</div>
+      <div class="uz-btn">Choose PDF File</div>
+      <div class="uz-disclaimer">Test site. Use sample files and a disposable password only. Up to 15 MB. Your PDF and password go to our server for processing.</div>
+    </label>
+
+    <div class="tool-workspace" id="protectWorkspace">
+      
+      <div class="panel-header">
+        <div class="file-badge-wrap">
+          <div>
+            <div class="file-name" id="fileNameBadge">document.pdf</div>
+            <div class="file-meta" id="fileMetaBadge">0 KB</div>
+          </div>
+          <span class="badge-success">✓ Loaded</span>
+        </div>
+        <button class="btn-ghost" onclick="location.reload()">✕ Remove</button>
+      </div>
+
+      <div class="pwd-area">
+        <h2 class="pwd-title">Set a strong password</h2>
+        <p class="pwd-sub">This password will be required to open and view the PDF.</p>
+        
+        <div class="pwd-input-wrap">
+          <input type="password" id="pdfPassword" class="pwd-input" placeholder="••••••••">
+          <button class="eye-btn" id="eyeIcon" onclick="togglePassword()">👁️</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div id="progressLbl" style="font-size: 14px; font-weight: 700; color: var(--ink);">Encrypting PDF via Server...</div>
+          <div id="progressPct" style="font-size: 13px; font-weight: 800; color: var(--red);">0%</div>
+        </div>
+        <div style="width: 100%; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 8px;">
+          <div id="progressFill" style="height: 100%; background: var(--red); border-radius: 999px; width: 0%; transition: width 0.3s;"></div>
+        </div>
+        <div style="font-size:12px; color:var(--ink-3); font-weight:500;">Adding AES encryption to your file</div>
+      </div>
+
+      <div class="action-bar" id="actionBar">
+        <button class="btn-primary" id="btnProtect" onclick="doProtect()">
+          🔒 Protect & Download
+        </button>
+        <div style="font-size: 13px; color: var(--ink-3); font-weight: 500;">Ready to protect</div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="res-header">
+        <div class="res-title">✅ PDF Protected Successfully!</div>
+        <button class="btn-success" onclick="downloadResult()">⬇ Download PDF</button>
+      </div>
+      <div class="res-body">
+          <div style="font-size:40px;">📄</div>
+          <div>
+              <div id="resFilename" style="font-weight:800; font-size:18px; color: var(--ink);">protected_file.pdf</div>
+              <div style="font-size:13px; color:var(--ink-3); font-weight:500; margin-top: 6px;">Locked securely with your password</div>
+          </div>
+      </div>
+      <div class="res-footer">
+        <button class="btn-ghost" onclick="location.reload()">Protect another PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="other-tools container-1140">
+    <div class="other-title">Other free tools</div>
+    <div class="tools-mini-grid">
+      <a href="split-pdf.html" class="mini-card"><div class="mini-icon">✂️</div><div class="mini-name">Split PDF</div><div class="mini-desc">Break PDF into separate files</div></a>
+      <a href="merge-pdf.html" class="mini-card"><div class="mini-icon">🔗</div><div class="mini-name">Merge PDF</div><div class="mini-desc">Combine multiple PDFs</div></a>
+      <a href="compress-pdf.html" class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Compress PDF</div><div class="mini-desc">Reduce PDF file size</div></a>
+      <a href="crop-pdf.html" class="mini-card"><div class="mini-icon">📐</div><div class="mini-name">Crop PDF</div><div class="mini-desc">Select and crop PDF areas</div></a>
+    </div>
+  </div>
+
+  <div class="how-section container-1140">
+    <div class="how-title">How to <span class="serif">protect a PDF</span></div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-step-title">Upload your PDF</div>
+        <div class="how-step-desc">Drop your PDF file into the box above or click to choose from your device.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-step-title">Set Password</div>
+        <div class="how-step-desc">Enter a strong, secure password. This exact password will be required to open the PDF later.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-step-title">Download File</div>
+        <div class="how-step-desc">Click 'Protect & Download' to securely encrypt and save your locked PDF document instantly.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
+  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
+</footer>
+
+<script>
+let selectedFile = null;
+let resultBlob = null;
+let resultName = '';
+
+function handleFileSelect(f) {
+  if (!f || f.type !== "application/pdf") { showToast("Please select a valid PDF file", "error"); return; }
+  
+  selectedFile = f;
+  resultName = 'protected_' + f.name;
+
+  document.getElementById('uploadArea').style.display = 'none';
+  document.getElementById('protectWorkspace').style.display = 'block';
+  document.getElementById('fileNameBadge').textContent = f.name;
+  document.getElementById('fileMetaBadge').textContent = formatSize(f.size);
+  
+  document.getElementById('pdfPassword').focus();
+  showToast("PDF ready for protection!", "success");
+}
+
+function togglePassword() {
+  const input = document.getElementById('pdfPassword');
+  const icon = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.textContent = '👁️‍🗨️';
+  } else {
+    input.type = 'password';
+    icon.textContent = '👁️';
+  }
+}
+
+function setProgress(pct, lbl) {
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent  = pct + '%';
+  document.getElementById('progressLbl').textContent = lbl;
+}
+
+async function doProtect() {
+  const pwd = document.getElementById('pdfPassword').value;
+  if (!pwd) {
+    showToast("Please set a password first", "error");
+    document.getElementById('pdfPassword').focus();
+    return;
+  }
+
+  const btn = document.getElementById('btnProtect');
+  const actionBar = document.getElementById('actionBar');
+  const progressWrap = document.getElementById('progressWrap');
+
+  btn.disabled = true;
+  actionBar.style.display = 'none';
+  progressWrap.style.display = 'block';
+
+  // Visual feedback loader
+  let progress = 0;
+  const progressInterval = setInterval(() => {
+    progress += 8;
+    if(progress <= 90) setProgress(progress, "Encrypting PDF via Server...");
+  }, 100);
+
+  try {
+    if (selectedFile.size > 15*1024*1024) throw Error("Maximum file size is 15 MB.");
+    const formData = new FormData();
+    formData.append('pdfFile', selectedFile);
+    formData.append('password', pwd);
+
+    // CALLING RENDER PRODUCTION BACKEND
+    const response = await fetch('/api/protect', { 
+        method: 'POST', 
+        body: formData 
+    });
+    
+    if (!response.ok) throw new Error((await response.json().catch(()=>({}))).error || 'Could not protect this PDF.');
+    
+    const bytes = await response.arrayBuffer();
+    resultBlob = new Blob([bytes], { type: 'application/pdf' });
+    
+    clearInterval(progressInterval);
+    setProgress(100, "Encryption Complete!");
+    await new Promise(r => setTimeout(r, 400));
+
+    progressWrap.style.display = 'none';
+    document.getElementById('protectWorkspace').style.display = 'none';
+    
+    // Update Result Panel
+    document.getElementById('resFilename').textContent = resultName;
+    document.getElementById('resultPanel').style.display = 'block';
+    
+    downloadResult();
+    showToast("PDF Protected Successfully!", "success");
+
+  } catch(err) {
+    clearInterval(progressInterval);
+    showToast(err.message, "error");
+    btn.disabled = false;
+    actionBar.style.display = 'flex';
+    progressWrap.style.display = 'none';
+  }
+}
+
+function downloadResult() {
+  if(resultBlob) triggerDownload(resultBlob, resultName);
+}
+
+function triggerDownload(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function formatSize(b) {
+  if(b < 1024) return b + ' B';
+  if(b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+  return (b/(1024*1024)).toFixed(2) + ' MB';
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

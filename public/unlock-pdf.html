@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock PDF Free — Convertkaro.in</title>
+<meta name="description" content="Remove password protection from your PDF for free. Works seamlessly with our secure backend.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ── UI/UX FRAMEWORK ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+:root { --bg: #f8f7f4; --white: #ffffff; --red: #e02b20; --red-hover: #c4231a; --red-light: rgba(224,43,32,0.07); --ink: #141414; --ink-2: #3d3d3d; --ink-3: #888; --border: #e4e2dc; --success: #2d8a4e; --success-bg: #edf7f1; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;}
+
+/* ── LAYOUT ── */
+.container-1140 { max-width: 1140px; margin: 0 auto; padding: 0 48px; width: 100%; box-sizing: border-box; }
+
+/* ── NAV BAR ── */
+nav { position: fixed; top:0; left:0; right:0; z-index:100; height:68px; background:rgba(248,247,244,0.92); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 48px; }
+.logo { display:flex; align-items:center; gap:9px; text-decoration:none; } 
+.logo-mark { width:32px; height:32px; border-radius:8px; overflow:hidden; display:grid; place-items:center; flex-shrink:0; } 
+.logo-mark img { width:32px; height:32px; object-fit:cover; border-radius:8px; }
+.logo-name { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-0.4px; } 
+.logo-name span { color:var(--red); }
+.nav-links { display:flex; gap:32px; list-style:none; } 
+.nav-links a { font-size:14px; font-weight:500; color:var(--ink-3); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--ink); }
+.nav-cta { background:var(--red); color:#fff; font-size:13px; font-weight:700; padding:10px 20px; border-radius:10px; cursor:pointer; text-decoration:none; transition: 0.2s; border:none; display:inline-flex; align-items:center;}
+.nav-cta:hover { background:var(--red-hover); transform:translateY(-1px); }
+
+/* ── HERO SECTION (LEFT ALIGNED) ── */
+.breadcrumb { padding-top: 100px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.breadcrumb a { color: var(--ink-3); text-decoration: none; transition: 0.2s; }
+.breadcrumb a:hover { color: var(--red); }
+.breadcrumb strong { color: var(--ink-2); font-weight: 600; }
+
+.page-hero { padding: 24px 0 48px; display: flex; align-items: center; gap: 24px; text-align: left; }
+.tool-icon-big { width: 72px; height: 72px; border-radius: 18px; background: var(--red-light); border: 1.5px solid rgba(224,43,32,0.2); display: grid; place-items: center; font-size: 34px; flex-shrink: 0; }
+.page-hero-text { display: flex; flex-direction: column; }
+.page-title { font-size: 38px; font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 8px; } 
+.page-title .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--red); }
+.page-sub { font-size:16px; color:var(--ink-3); max-width: 580px; line-height: 1.5; margin: 0; }
+
+/* ── UPLOAD ZONE (FULL WIDTH ALIGNED) ── */
+.main-content { padding-bottom: 80px; }
+input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.upload-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 40px; text-align: center; cursor: pointer; background: var(--white); border: 2px dashed var(--border); border-radius: 24px; transition: 0.2s; width: 100%; margin-bottom: 48px; box-shadow: 0 10px 40px rgba(0,0,0,0.02); box-sizing: border-box;}
+.upload-zone:hover, .upload-zone.drag-on { border-color: var(--red); background: var(--red-light); }
+.uz-icon { width:64px; height:64px; border-radius:16px; background:var(--bg); border:1.5px solid var(--border); display:grid; place-items:center; font-size:28px; margin-bottom:16px; transition:all .25s; }
+.upload-zone:hover .uz-icon { background:rgba(224,43,32,.08); border-color:rgba(224,43,32,.3); transform:translateY(-4px); }
+.uz-title { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.uz-sub { font-size:14px; color:var(--ink-3); margin-bottom:24px; }
+.uz-btn { background:var(--red); color:#fff; font-size:14px; font-weight:700; padding:12px 28px; border-radius:12px; pointer-events: none; }
+.uz-disclaimer { font-size:12px; color:var(--ink-3); margin-top:20px; font-weight:500; display:flex; align-items:center; gap:6px; }
+
+/* ── TOOL PANEL (WORKSPACE) ── */
+.tool-panel { width: 100%; margin-bottom: 48px; background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.02); display: none; box-sizing: border-box; }
+.tool-panel.active { display: block; }
+.panel-header { padding: 20px 28px; border-bottom: 1.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.panel-file { display: flex; align-items: center; gap: 12px; }
+.panel-filename { font-size: 15px; font-weight: 800; color: var(--ink); }
+.panel-filemeta { font-size: 12px; font-weight: 500; color: var(--ink-3); margin-top: 2px; }
+.badge-locked { background: rgba(224,43,32,0.1); color: var(--red); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
+.btn-remove { background: transparent; border: 1.5px solid var(--border); padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-2); transition: 0.2s; font-family: inherit; }
+.btn-remove:hover { border-color: var(--red); color: var(--red); }
+
+/* Password Area */
+.password-section { padding: 56px 20px; text-align: center; background: var(--bg); border-bottom: 1.5px solid var(--border); }
+.pass-icon { font-size: 40px; margin-bottom: 16px; }
+.pass-title { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.pass-desc { font-size: 14px; color: var(--ink-3); margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto; }
+
+.pass-field-wrap { position: relative; max-width: 360px; margin: 0 auto; }
+.pass-input { width: 100%; padding: 16px 84px 16px 24px; font-size: 18px; font-weight: 600; border: 2px solid var(--border); border-radius: 14px; outline: none; font-family: monospace; letter-spacing: 3px; color: var(--ink); transition: 0.2s; box-sizing: border-box; text-align: left; }
+.pass-input:focus { border-color: var(--red); box-shadow: 0 4px 20px rgba(224,43,32,0.1); }
+.pass-input.error { border-color: #e02020; box-shadow: 0 4px 20px rgba(224,43,32,0.1); }
+
+/* Placeholder Typography Fix */
+.pass-input::placeholder { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; font-weight: 500; color: #a0a0a0; font-size: 15px; }
+
+/* Caps Lock Warning */
+.caps-warning { position: absolute; right: 54px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: #fff; background: var(--ink); padding: 4px 8px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.caps-warning.show { opacity: 1; }
+
+.eye-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; opacity: 0.5; transition: 0.2s; }
+.eye-btn:hover { opacity: 1; }
+
+.error-msg { font-size: 13px; color: var(--red); font-weight: 600; display: none; margin-top: 12px; }
+.error-msg.show { display: block; }
+
+/* Action Bar */
+.unlock-action { padding: 24px 28px; display: flex; align-items: center; gap: 16px; background: var(--white); }
+.btn-unlock { background: var(--red); color: white; border: none; padding: 16px 36px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-family: inherit; }
+.btn-unlock:hover { background: var(--red-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(224,43,32,0.25); }
+.btn-unlock:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+.unlock-info { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+
+/* Result Panel */
+.result-panel { width: 100%; margin-bottom: 48px; background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; overflow: hidden; display: none; box-shadow: 0 10px 40px rgba(0,0,0,0.02); box-sizing: border-box; }
+.result-panel.active { display: block; }
+.res-header { padding: 24px 28px; background: var(--success-bg); border-bottom: 1px solid rgba(45,138,78,.15); display: flex; align-items: center; justify-content: space-between; }
+.res-title { font-size: 16px; font-weight: 800; color: var(--success); display: flex; align-items: center; gap: 8px; }
+
+/* Beautified Green Download CTA */
+.btn-success { background: var(--success); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 28px; border: none; border-radius: 12px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(45,138,78,0.2); }
+.btn-success:hover { background: #236e3d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,138,78,0.3); }
+
+.res-body { padding: 32px 28px; display: flex; align-items: center; gap: 20px; border-bottom: 1.5px solid var(--border); }
+.res-footer { padding: 20px 28px; background: var(--bg); }
+
+/* New RED Consistent Button */
+.btn-red-solid { background: var(--white); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; padding: 12px 28px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-red-solid:hover { background: var(--bg); border-color: var(--ink); color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+
+/* ── OTHER TOOLS & HOW TO ── */
+.other-tools { margin-bottom:48px; width: 100%; box-sizing: border-box;}
+.other-title { font-size:20px; font-weight:800; letter-spacing:-0.5px; color:var(--ink); margin-bottom:20px; }
+.tools-mini-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.mini-card { background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:20px; text-decoration:none; display:block; transition:all .25s; box-sizing: border-box; }
+.mini-card:hover { border-color:var(--red); transform:translateY(-3px); box-shadow:0 8px 24px rgba(224,43,32,0.08); }
+.mini-icon { font-size:24px; margin-bottom:12px; }
+.mini-name { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+.mini-desc { font-size:13px; color:var(--ink-3); line-height:1.4; margin: 0; }
+
+.how-section { background:var(--white); border:1.5px solid var(--border); border-radius:24px; padding:48px; margin-bottom:48px; box-sizing: border-box; width: 100%;}
+.how-title { font-size:22px; font-weight:800; letter-spacing:-0.5px; color:var(--ink); margin-bottom:32px; }
+.how-title .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--red); }
+.how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.how-step { text-align:center; }
+.how-num { width:44px; height:44px; border-radius:12px; background:var(--red-light); border:1.5px solid rgba(224,43,32,.2); display:grid; place-items:center; margin:0 auto 16px; font-family:'Instrument Serif',serif; font-style:italic; font-size:20px; color:var(--red); }
+.how-step-title { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:8px; }
+.how-step-desc { font-size:13px; color:var(--ink-3); line-height:1.6; margin: 0; }
+
+/* ── FOOTER ── */
+footer { border-top:1px solid var(--border); background:var(--white); padding:32px 48px; display:flex; justify-content:space-between; align-items:center; width: 100%; box-sizing: border-box;}
+.ft-copy { font-size:13px; color:var(--ink-3); }
+.ft-india { font-size:13px; color:var(--ink-3); font-weight:500; }
+.ft-india span { color:var(--red); }
+
+/* ── TOAST ── */
+.toast { position:fixed; bottom:28px; right:28px; z-index:9999; background:var(--ink); color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.15); transform:translateY(80px); opacity:0; transition:all .3s ease; max-width:320px; }
+.toast.show { transform:translateY(0); opacity:1; }
+.toast.success { background:var(--success); }
+.toast.error { background:#c4231a; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav { padding:0 20px; } .nav-links { display:none; }
+  .breadcrumb, .page-hero, .main-content { padding-left:20px; padding-right:20px; }
+  .how-steps { grid-template-columns:1fr; } .tools-mini-grid { grid-template-columns:repeat(2,1fr); }
+  .res-header { flex-direction: column; gap: 16px; text-align: center; }
+  footer { padding:24px 20px; flex-direction:column-reverse; gap:12px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fileInput" accept=".pdf" onchange="handleFile(this.files[0])">
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark"><img src="favicon.ico" alt="CK"></div>
+    <div class="logo-name">Convertkaro<span>.in</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#tools">Tools</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <label for="fileInput" class="nav-cta" style="cursor:pointer; display:inline-flex; align-items:center;">Upload PDF to Unlock</label>
+</nav>
+
+<div class="breadcrumb container-1140">
+  <a href="index.html">Home</a> <span>›</span> <a href="index.html#tools">All Tools</a> <span>›</span> <strong>Unlock PDF</strong>
+</div>
+
+<header class="page-hero container-1140">
+  <div class="tool-icon-big">🔓</div>
+  <div class="page-hero-text">
+    <h1 class="page-title">Unlock PDF <span class="serif">remove passwords</span></h1>
+    <p class="page-sub">Permanently remove passwords from your PDFs. Fast, secure, and works instantly.</p>
+  </div>
+</header>
+
+<main class="main-content container-1140">
+
+  <label for="fileInput" class="upload-zone" id="uploadZone">
+    <div class="uz-icon">🔒</div>
+    <div class="uz-title">Drop your locked PDF here</div>
+    <div class="uz-sub">or click the button to choose a file</div>
+    <div class="uz-btn">Choose File</div>
+    <div class="uz-disclaimer">Test site. Use sample files and a disposable password only. Up to 15 MB. Your PDF and password go to our server for processing.</div>
+  </label>
+
+  <div class="tool-panel" id="toolPanel">
+    <div class="panel-header">
+      <div class="panel-file">
+        <div>
+          <div class="panel-filename" id="panelFilename">document.pdf</div>
+          <div class="panel-filemeta" id="panelFilemeta">0 KB</div>
+        </div>
+        <span class="badge-locked">🔒 Encrypted</span>
+      </div>
+      <button class="btn-remove" onclick="resetTool()">✕ Remove</button>
+    </div>
+
+    <div class="password-section">
+      <div class="pass-icon">🔑</div>
+      <div class="pass-title">File is password protected</div>
+      <div class="pass-desc">Please enter the correct password to unlock and remove the encryption permanently.</div>
+      
+      <div class="pass-field-wrap">
+        <input type="password" class="pass-input" id="passInput" placeholder="Enter password to unlock" oninput="validateInput()">
+        <div id="capsWarning" class="caps-warning">CAPS ON</div>
+        <button class="eye-btn" type="button" onclick="toggleEye('passInput','eyeBtn')" id="eyeBtn">👁</button>
+      </div>
+      <div class="error-msg" id="passError">Incorrect password. Please try again.</div>
+    </div>
+
+    <div class="unlock-action" id="unlockAction">
+      <button class="btn-unlock" id="unlockBtn" onclick="doUnlock()" disabled>
+        🔓 Unlock & Download PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="unlock-info" id="unlockInfo">Enter password to enable unlocking</div>
+    </div>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="res-header">
+      <div class="res-title">🔓 PDF unlocked successfully!</div>
+      <button class="btn-success" onclick="downloadResult()">
+        ⬇ Download Unlocked PDF
+      </button>
+    </div>
+    <div class="res-body">
+      <div style="font-size:32px;">📄</div>
+      <div>
+        <div id="resFilename" style="font-weight:800; font-size:16px; color: var(--ink);">document_unlocked.pdf</div>
+        <div id="resFilemeta" style="font-size:12px; color:var(--ink-3); margin-top: 4px;">Password removed permanently</div>
+      </div>
+    </div>
+    <div class="res-footer" style="display: flex; justify-content: center;">
+      <button class="btn-red-solid" onclick="resetTool()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Unlock another PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="other-tools">
+    <div class="other-title">Other free tools</div>
+    <div class="tools-mini-grid">
+      <a href="protect-pdf.html" class="mini-card">
+        <div class="mini-icon">🔒</div>
+        <div class="mini-name">Protect PDF</div>
+        <div class="mini-desc">Add a password to your PDF</div>
+      </a>
+      <a href="split-pdf.html" class="mini-card">
+        <div class="mini-icon">✂️</div>
+        <div class="mini-name">Split PDF</div>
+        <div class="mini-desc">Break a PDF into separate files</div>
+      </a>
+      <a href="merge-pdf.html" class="mini-card">
+        <div class="mini-icon">🔗</div>
+        <div class="mini-name">Merge PDF</div>
+        <div class="mini-desc">Combine multiple PDFs into one</div>
+      </a>
+      <a href="compress-pdf.html" class="mini-card">
+        <div class="mini-icon">📦</div>
+        <div class="mini-name">Compress PDF</div>
+        <div class="mini-desc">Reduce PDF file size</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="how-section">
+    <div class="how-title">How to <span class="serif">unlock a PDF</span></div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-step-title">Upload locked PDF</div>
+        <div class="how-step-desc">Select the password-protected PDF you want to unlock.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-step-title">Enter the password</div>
+        <div class="how-step-desc">Provide the current password. We securely process the file to decrypt it.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-step-title">Download unlocked file</div>
+        <div class="how-step-desc">Click unlock. Your new PDF will be permanently free of passwords.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="ft-india">Made with <span>♥</span> in India 🇮🇳</div>
+  <div class="ft-copy">© 2026 Convertkaro.in — All rights reserved.</div>
+</footer>
+
+<script>
+// ── State ──
+let selectedPdfFile = null;
+let resultName = 'document_unlocked.pdf';
+let resultBlob = null;
+
+// ── Caps Lock Detector ──
+document.getElementById('passInput').addEventListener('keyup', function(e) {
+  checkCapsLock(e);
+});
+document.getElementById('passInput').addEventListener('mousedown', function(e) {
+  checkCapsLock(e);
+});
+function checkCapsLock(e) {
+  if (e.getModifierState && e.getModifierState('CapsLock')) {
+    document.getElementById('capsWarning').classList.add('show');
+  } else {
+    document.getElementById('capsWarning').classList.remove('show');
+  }
+}
+
+// ── Drag & Drop ──
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag-on'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('drag-on'));
+zone.addEventListener('drop', e => {
+  e.preventDefault(); zone.classList.remove('drag-on');
+  const f = e.dataTransfer.files[0];
+  if(!f || f.type !== 'application/pdf') { showToast('Please drop a valid PDF file', 'error'); return; }
+  handleFile(f);
+});
+
+// ── Handle File ──
+function handleFile(f) {
+  if(!f || f.type !== 'application/pdf') return;
+  showToast('Loading PDF...');
+  
+  selectedPdfFile = f;
+  resultName = f.name.replace(/\.pdf$/i, '') + '_unlocked.pdf';
+
+  document.getElementById('panelFilename').textContent = f.name;
+  document.getElementById('panelFilemeta').textContent = formatSize(f.size);
+  
+  document.getElementById('toolPanel').classList.add('active');
+  document.getElementById('uploadZone').style.display = 'none';
+  
+  setTimeout(() => document.getElementById('passInput').focus(), 100);
+  showToast('Encrypted PDF loaded', 'success');
+}
+
+// ── Input Validation ──
+function validateInput() {
+  const val = document.getElementById('passInput').value;
+  const btn = document.getElementById('unlockBtn');
+  const info = document.getElementById('unlockInfo');
+  
+  document.getElementById('passError').classList.remove('show');
+  document.getElementById('passInput').classList.remove('error');
+
+  if(val.length > 0) {
+    btn.disabled = false;
+    info.textContent = 'Ready to remove password';
+  } else {
+    btn.disabled = true;
+    info.textContent = 'Enter password to enable unlocking';
+  }
+}
+
+function toggleEye(inputId, btnId) {
+  const inp = document.getElementById(inputId), btn = document.getElementById(btnId);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+}
+
+// ── BACKEND UNLOCK LOGIC ──
+async function doUnlock() {
+  if(!selectedPdfFile) return;
+  const password = document.getElementById('passInput').value;
+  
+  const btn = document.getElementById('unlockBtn');
+  
+  btn.innerHTML = 'Unlocking from Server...';
+  btn.disabled = true;
+
+  try {
+    if (selectedPdfFile.size > 15*1024*1024) throw Error("Maximum file size is 15 MB.");
+    const formData = new FormData();
+    formData.append('pdfFile', selectedPdfFile);
+    formData.append('password', password);
+
+    // Call to Production Render Backend
+    const response = await fetch('/api/unlock', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      throw new Error(errData.error || 'Server processing failed');
+    }
+    
+    // Receive decrypted file
+    const unlockedBytes = await response.arrayBuffer();
+    resultBlob = new Blob([unlockedBytes], { type: 'application/pdf' });
+    
+    document.getElementById('toolPanel').classList.remove('active');
+    
+    document.getElementById('resFilename').textContent = resultName;
+    document.getElementById('resFilemeta').textContent = formatSize(resultBlob.size) + ' · Unlocked';
+    
+    document.getElementById('resultPanel').classList.add('active');
+    document.getElementById('resultPanel').scrollIntoView({behavior:'smooth', block:'start'});
+    
+    downloadResult();
+    showToast('Password removed successfully!', 'success');
+
+  } catch(err) {
+    btn.innerHTML = '🔓 Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.disabled = false;
+
+    document.getElementById('passError').textContent = 'Incorrect password or file is corrupted.';
+    document.getElementById('passError').classList.add('show');
+    document.getElementById('passInput').classList.add('error');
+    
+    const inputWrap = document.querySelector('.pass-field-wrap');
+    inputWrap.style.transform = 'translateX(-5px)';
+    setTimeout(() => inputWrap.style.transform = 'translateX(5px)', 100);
+    setTimeout(() => inputWrap.style.transform = 'translateX(-5px)', 200);
+    setTimeout(() => inputWrap.style.transform = 'translateX(0)', 300);
+    
+    showToast('Error: ' + err.message, 'error');
+  }
+}
+
+// ── Download Helpers ──
+function downloadResult() { if(resultBlob) triggerDownload(resultBlob, resultName); }
+
+function triggerDownload(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// ── Reset ──
+function resetTool() {
+  selectedPdfFile = null; resultBlob = null;
+  document.getElementById('toolPanel').classList.remove('active');
+  document.getElementById('resultPanel').classList.remove('active');
+  document.getElementById('uploadZone').style.display = 'flex'; 
+  
+  document.getElementById('passInput').value = '';
+  document.getElementById('passInput').classList.remove('error');
+  document.getElementById('passError').classList.remove('show');
+  document.getElementById('capsWarning').classList.remove('show');
+  document.getElementById('fileInput').value = '';
+  
+  document.getElementById('unlockBtn').innerHTML = '🔓 Unlock & Download PDF <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('unlockBtn').disabled = true;
+  document.getElementById('unlockInfo').textContent = 'Enter password to enable unlocking';
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function formatSize(b) {
+  if(b<1024) return b+' B';
+  if(b<1048576) return (b/1024).toFixed(1)+' KB';
+  return (b/1048576).toFixed(2)+' MB';
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

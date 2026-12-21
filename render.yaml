@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: convertkaro-sandbox
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
