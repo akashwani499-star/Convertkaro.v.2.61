@@ -175,6 +175,72 @@ sys.stdout.buffer.write(data.getvalue())`]);
   await page.getByText(/Cannot process/).waitFor();await page.locator('#file').setInputFiles(sample);
   await page.locator('[name=pages]').waitFor();
  });
+await test('compression modes, text, links and exact original fallback',async()=>{
+  await page.setViewportSize({width:320,height:780});
+  await open('compress-pdf.html');
+  const file=page.locator('#fileInput'),mode=page.locator('#compressionMode');
+  const output=page.locator('#saveResult');
+  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await file.setInputFiles({...sample,buffer:Buffer.from('invalid')});
+  await page.getByText(/Cannot read this PDF/).waitFor();
+  const jpg=await page.evaluate(()=>{
+    const c=document.createElement('canvas');c.width=900;c.height=800;
+    const ctx=c.getContext('2d'),data=ctx.createImageData(900,800);
+    for(let i=0;i<data.data.length;i+=4){
+      const n=i/4;
+      data.data.set([(n%900)%256,Math.floor(n/900)%256,(n*31)%256,255],i);
+    }
+    ctx.putImageData(data,0,0);
+    return c.toDataURL('image/jpeg',.99);
+  });
+  const {PDFName,PDFString,PDFRawStream}=require('../public/pdf-lib.min.js');
+  const doc=await PDFDocument.create(),sheet=doc.addPage([600,700]),photo=await doc.embedJpg(jpg);
+  sheet.drawImage(photo,{x:10,y:10,width:480,height:420});
+  sheet.drawText('Searchable invoice 123',{x:32,y:560,size:18});
+  const ctx=doc.context;
+  const link=ctx.register(ctx.obj({Type:'Annot',Subtype:'Link',Rect:[30,540,300,590],A:{S:'URI',URI:PDFString.of('https://example.org/')}}));
+  sheet.node.set(PDFName.of('Annots'),ctx.obj([link]));
+  sheet.node.addContentStream(ctx.register(ctx.stream('q Q\n'.repeat(5000))));
+  const original=Buffer.from(await doc.save({useObjectStreams:false}));
+  await file.setInputFiles({...sample,name:'long-name-'.repeat(9)+'invoice.pdf',buffer:original});
+  await mode.waitFor();await fit();
+  const compress=async value=>{
+    await mode.selectOption(value);await page.locator('#compressBtn').click();
+    await output.waitFor({timeoutMs:15000});await fit();
+    const [download]=await Promise.all([page.waitForEvent('download'),output.click()]);
+    return fs.readFileSync(await download.path());
+  };
+  for(const value of ['balanced','lossless','flat']){
+    const data=await compress(value);
+    console.log('COMPRESSION',value,original.length,data.length);
+    assert.ok(data.length<original.length);
+    const parsed=await PDFDocument.load(data),p=parsed.getPage(0);
+    assert.deepEqual(p.getSize(),{width:600,height:700});
+    const text=await page.evaluate(async bytes=>{
+      const lib=await import('/pdfjs/pdf.min.mjs');
+      lib.GlobalWorkerOptions.workerSrc='/pdfjs/pdf.worker.min.mjs';
+      const task=lib.getDocument({data:Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)),standardFontDataUrl:location.origin+'/pdfjs/standard_fonts/'});
+      const pdf=await task.promise,pg=await pdf.getPage(1);
+      const result=(await pg.getTextContent()).items.map(i=>i.str).join('');
+      await task.destroy();return result;
+    },data.toString('base64'));
+    if(value==='flat'){assert.equal(text,'');continue}
+    assert.match(text,/Searchable invoice 123/);
+    assert.equal(p.node.Annots().lookup(0).lookup(PDFName.of('A')).lookup(PDFName.of('URI')).decodeText(),'https://example.org/');
+    const img=parsed.context.enumerateIndirectObjects().map(([,o])=>o).find(o=>o instanceof PDFRawStream&&String(o.dict.get(PDFName.of('Subtype')))==='/Image');
+    const jpeg=Buffer.from(jpg.split(',')[1],'base64');
+    if(value==='lossless')assert.deepEqual(Buffer.from(img.contents),jpeg);
+    else assert.ok(img.contents.length<jpeg.length);
+  }
+  await page.getByText('Compress another PDF').click();
+  const tiny=await PDFDocument.create();tiny.addPage([120,120]);
+  const bytes=Buffer.from(await tiny.save());
+  await file.setInputFiles({...sample,buffer:bytes});await mode.waitFor();
+  const back=await compress('flat');
+  assert.deepEqual(back,bytes);assert.equal(await output.innerText(),'Download original');
+  await page.setViewportSize({width:1024,height:780});
+ });
+
  await test('server round trip',async()=>{
   await open('protect-pdf.html');await page.locator('#pdfInput').setInputFiles(sample);await page.locator('#pdfPassword').fill('sample-123');
   const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#btnProtect').last().click()]);

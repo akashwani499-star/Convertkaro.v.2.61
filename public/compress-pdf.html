@@ -7,8 +7,8 @@
 <meta name="description" content="Shrink files by adjusting image quality.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 
-<script src="pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="pdf-lib.min.js"></script>
+
 
 <link rel="stylesheet" href="style.css">
 
@@ -77,6 +77,31 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   .result-body { flex-direction: column; gap: 16px; }
   footer { flex-direction: column; gap: 12px; text-align: center; }
 }
+#settings { min-width:0; border:0; margin:0 }
+#settings label { display:block; font-size:16px; font-weight:600 }
+#compressionMode { display:block; width:100%; max-width:460px; min-height:44px; margin:8px 0; padding:8px; font-size:16px; border-radius:8px; background:var(--white); border:1px solid var(--border); color:var(--ink) }
+#modeHelp,#resultNote,.job-row { font-size:15px; line-height:1.55; overflow-wrap:anywhere }
+#modeHelp { margin:0 0 22px }
+#resultNote { padding:0 20px 18px; text-align:center }
+.job-row { display:flex; gap:12px; align-items:center; justify-content:space-between }
+#compressStatus:not(:empty) { padding-block:12px }
+#settings .q-card { text-align:left; transform:none }
+.q-card span { display:block }
+#settings .q-name { padding-right:18px }
+#toolPanel .panel-file,#toolPanel .panel-file>div { min-width:0; max-width:100% }
+#panelFilename { overflow-wrap:anywhere; white-space:normal }
+#toolPanel .compress-action,#resultPanel :is(.result-header,.result-body,.result-footer){ flex-wrap:wrap; gap:12px }
+#resultTitle { flex:1 0 100% }
+#previewResult,#saveResult { min-height:44px; display:inline-flex; align-items:center }
+@media(max-width:540px){
+ #settings,#toolPanel .compress-action,#resultPanel :is(.result-header,.result-footer,.result-body){padding:16px!important}
+ #toolPanel .quality-cards { grid-template-columns:1fr }
+ #resultPanel .res-num { font-size:18px }
+ #resultPanel .res-arrow { display:none }
+ #toolPanel .panel-file { flex-wrap:wrap }
+ #toolPanel .compress-action { flex-direction:column }
+ #compressBtn { width:100%; justify-content:center }
+}
 </style>
 <link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script><link rel="stylesheet" href="legacy.css"></head>
 <body class="legacy">
@@ -106,7 +131,7 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
   <div class="tool-icon-big"><svg class="ck-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="icons.svg#shrink"/></svg></div>
   <div class="page-hero-text">
     <h1 class="page-title">Compress PDF</h1>
-    <p class="page-sub">Adjust quality to reduce file size. Check the result before submitting it.</p>
+    <p class="page-sub">Reduce PDF size on your device. Keep text searchable or make an image-only copy.</p>
   </div>
 </div>
 
@@ -117,9 +142,11 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
     <div class="uz-title">Drop your PDF here</div>
     <div class="uz-sub">or click the button to choose a file</div>
     <label role="button" data-picker="fileInput" tabindex="0" for="fileInput" class="uz-btn" style="display:inline-block;cursor:pointer;">Choose PDF File</label>
-    <div class="uz-privacy">Your file never leaves your device</div>
+    <div class="uz-privacy">Up to 50 MB and 500 pages. Use an unsigned, unlocked copy.</div>
   </div>
 
+  <div class="job-row"><span role="status" aria-atomic="true" id="compressStatus"></span>
+    <button class="btn-ghost" id="stopJob" hidden>Cancel</button></div>
   <div class="tool-panel" id="toolPanel">
     <div class="panel-header">
       <div class="panel-file">
@@ -132,27 +159,27 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
       <button class="btn-remove" onclick="resetTool()">Remove</button>
     </div>
 
-    <div class="settings-section">
+    <fieldset class="settings-section" id="settings">
+      <legend class="ck-sr">Compression settings</legend>
+      <label for="compressionMode">Compression mode</label>
+      <select id="compressionMode" aria-describedby="modeHelp">
+        <option value="balanced">Optimize photos and keep text</option>
+        <option value="lossless">Keep image quality</option>
+        <option value="flat">Image-only copy</option>
+      </select>
+      <p id="modeHelp"></p>
+      <div id="qualityControls">
       <div class="settings-label">Choose compression level</div>
       <div class="quality-cards">
-        <div class="q-card" onclick="setQuality('screen')" id="qScreen">
-          <div class="q-icon"></div>
-          <div class="q-name">Web / Screen</div>
-          <div class="q-desc">Small file size, good for email and web sharing</div>
-          <div class="q-reduction">~70% smaller</div>
-        </div>
-        <div class="q-card active" onclick="setQuality('ebook')" id="qEbook">
-          <div class="q-icon"></div>
-          <div class="q-name">Balanced</div>
-          <div class="q-desc">Good balance of size and quality — recommended</div>
-          <div class="q-reduction">~50% smaller</div>
-        </div>
-        <div class="q-card" onclick="setQuality('prepress')" id="qPrepress">
-          <div class="q-icon"></div>
-          <div class="q-name">High Quality</div>
-          <div class="q-desc">Best quality, moderate size reduction</div>
-          <div class="q-reduction">~25% smaller</div>
-        </div>
+        <button type="button" class="q-card" data-quality="screen" onclick="setQuality('screen')" id="qScreen">
+          <span class="q-name">Email</span><span class="q-desc">30% JPEG quality</span>
+        </button>
+        <button type="button" class="q-card" data-quality="ebook" onclick="setQuality('ebook')" id="qEbook">
+          <span class="q-name">Balanced</span><span class="q-desc">72% JPEG quality</span>
+        </button>
+        <button type="button" class="q-card" data-quality="prepress" onclick="setQuality('prepress')" id="qPrepress">
+          <span class="q-name">High quality</span><span class="q-desc">88% JPEG quality</span>
+        </button>
       </div>
 
       <div class="custom-slider-wrap">
@@ -171,32 +198,20 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
       </div>
     </div>
 
-    <div class="progress-wrap" id="progressWrap">
-      <div class="progress-inner">
-        <div class="progress-row">
-          <div class="progress-label" id="progressLbl" role="status" aria-atomic="true">Compressing...</div>
-          <div class="progress-pct" id="progressPct">0%</div>
-        </div>
-        <div class="line-loader" id="lineLoader">
-          <div class="line-loader-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-sub">Compressing images and optimising your PDF in the browser</div>
-      </div>
-    </div>
-
+    </fieldset>
     <div class="compress-action" id="compressAction">
       <button class="btn-compress" id="compressBtn" onclick="doCompress()">
-        Compress & Download
+        Compress PDF
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="compress-info" id="compressInfo">Ready to compress</div>
+      <div class="compress-info" id="compressInfo">Review before downloading</div>
     </div>
   </div>
 
   <div class="result-panel" id="resultPanel" role="status" aria-atomic="true">
     <div class="result-header">
-      <div class="result-title">Compressed successfully!</div>
-      <button class="btn-download" onclick="downloadResult()">Download PDF</button>
+      <div class="result-title" id="resultTitle" tabindex="-1">Your PDF is ready</div>
+      <a id="previewResult" target="_blank" rel="noopener">Preview PDF ↗</a><a class="btn-download" id="saveResult" download>Download PDF</a>
     </div>
     <div class="result-body" style="display:flex; justify-content:space-between; align-items:center; padding:24px 28px; border-bottom: 1px solid var(--border);">
       <div class="res-stat">
@@ -206,16 +221,16 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
       <div class="res-arrow">→</div>
       <div class="res-stat">
         <div class="res-num green" id="resComp">—</div>
-        <div class="res-label">Compressed size</div>
+        <div class="res-label">Output size</div>
       </div>
     </div>
     <div style="padding:20px 28px;text-align:center;">
-      <div style="font-size:28px;font-weight:800;color:var(--success)" id="resSaved">—</div>
+      <div style="font-size:22px;font-weight:700;color:var(--success)" id="resSaved">—</div>
       <div style="font-size:12px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Space saved</div>
     </div>
-    <div class="result-footer" style="padding:16px 28px; border-top:1px solid var(--border); display:flex; gap:10px;">
+    <p id="resultNote"></p><div class="result-footer" style="padding:16px 28px; border-top:1px solid var(--border); display:flex; gap:10px;">
       <button class="btn-ghost" onclick="resetTool()">Compress another PDF</button>
-      <button class="btn-ghost" onclick="doCompress()" style="border-color:var(--red);color:var(--red)">Try different quality</button>
+      <button class="btn-ghost" onclick="document.getElementById('compressionMode').focus()" style="border-color:var(--red);color:var(--red)">Change settings</button>
     </div>
   </div>
 
@@ -251,17 +266,17 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
       <div class="how-step">
         <div class="how-num">1</div>
         <div class="how-step-title">Upload your PDF</div>
-        <div class="how-step-desc">Drop your PDF or click to choose it from your device. Check the page preview before cropping.</div>
+        <div class="how-step-desc">Drop your PDF or click to choose it from your device. Use a copy of the original.</div>
       </div>
       <div class="how-step">
         <div class="how-num">2</div>
         <div class="how-step-title">Choose quality level</div>
-        <div class="how-step-desc">Pick a preset or drag the slider to set exactly how much to compress.</div>
+        <div class="how-step-desc">Keep image quality for print or optimize photos for smaller files.</div>
       </div>
       <div class="how-step">
         <div class="how-num">3</div>
-        <div class="how-step-title">Download compressed PDF</div>
-        <div class="how-step-desc">Your smaller PDF downloads instantly. No file ever leaves your browser.</div>
+        <div class="how-step-title">Review and download</div>
+        <div class="how-step-desc">Compare sizes and preview the result. If there is no saving, the original is kept.</div>
       </div>
     </div>
   </div>
@@ -274,231 +289,6 @@ footer { display: flex; justify-content: space-between; align-items: center; bor
 <a href="https://notice-desk.onrender.com">Notice Desk ↗</a>
 <a href="mailto:support@convertkaro.in">support@convertkaro.in</a></div></footer>
 
-<script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-// ── State ──
-let pdfBytes    = null;   // safe Uint8Array for pdf-lib
-let pdfJsDoc    = null;   // PDF.js doc for preview
-let origSize    = 0;
-let totalPages  = 0;
-let currentQuality = 72;  // image quality 0-95
-let resultBlob  = null;
-let resultName  = 'compressed.pdf';
-
-// quality preset → slider value map
-const PRESETS = { screen: 30, ebook: 72, prepress: 88 };
-let activePreset = 'ebook';
-
-// ── Scroll reveal ──
-const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('on'); }), {threshold:0.08});
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-
-// ── Drag & Drop ──
-const zone = document.getElementById('uploadZone');
-zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag-on'); });
-zone.addEventListener('dragleave', e => { e.preventDefault(); zone.classList.remove('drag-on'); });
-zone.addEventListener('drop', e => {
-  e.preventDefault(); zone.classList.remove('drag-on');
-  const f = e.dataTransfer.files[0];
-  if(!f) return;
-  if(f.type !== 'application/pdf') { showToast('Please drop a PDF file', 'error'); return; }
-  handleFile(f);
-});
-
-// ── Handle File ──
-async function handleFile(f) {
-  if(!f || f.type !== 'application/pdf') { showToast('Please select a PDF file', 'error'); return; }
-
-  showToast('Loading PDF...', '');
-
-  try {
-    const buf1 = await f.arrayBuffer();
-    const buf2 = await f.arrayBuffer();
-
-    origSize   = f.size;
-    pdfBytes   = new Uint8Array(buf2);
-
-    pdfJsDoc = await pdfjsLib.getDocument({isEvalSupported:false, data: buf1 }).promise;
-    totalPages = pdfJsDoc.numPages;
-
-    document.getElementById('panelFilename').textContent = f.name;
-    document.getElementById('panelFilemeta').textContent = `${totalPages} page${totalPages!==1?'s':''} · ${formatSize(origSize)}`;
-    document.getElementById('compressInfo').textContent = `${totalPages} page${totalPages!==1?'s':''} · Ready to compress`;
-    resultName = f.name.replace(/\.pdf$/i, '') + '_compressed.pdf';
-
-    document.getElementById('toolPanel').classList.add('active');
-    document.getElementById('uploadZone').style.display = 'none';
-    showToast('PDF loaded ✓', 'success');
-
-  } catch(e) {
-    console.error(e);
-    showToast('Could not load PDF: ' + e.message, 'error');
-  }
-}
-
-// ── Quality Preset ──
-function setQuality(preset) {
-  activePreset = preset;
-  ['screen','ebook','prepress'].forEach(p => {
-    document.getElementById('q' + p.charAt(0).toUpperCase() + p.slice(1)).classList.toggle('active', p === preset);
-  });
-  const val = PRESETS[preset];
-  currentQuality = val;
-  document.getElementById('qualitySlider').value = val;
-  onSliderChange(val);
-}
-
-// ── Slider ──
-function onSliderChange(val) {
-  currentQuality = parseInt(val);
-  document.getElementById('sliderVal').textContent  = val + '%';
-  document.getElementById('sliderFill').style.width = val + '%';
-
-  if(val <= 40)      { activePreset = 'screen';   }
-  else if(val <= 80) { activePreset = 'ebook';     }
-  else               { activePreset = 'prepress';  }
-
-  ['screen','ebook','prepress'].forEach(p => {
-    document.getElementById('q' + p.charAt(0).toUpperCase() + p.slice(1))
-      .classList.toggle('active', p === activePreset);
-  });
-}
-
-// ── DO COMPRESS ──
-async function doCompress() {
-  if(!pdfBytes || !pdfJsDoc) return;
-
-  const btn            = document.getElementById('compressBtn');
-  const progressWrap   = document.getElementById('progressWrap');
-  const compressAction = document.getElementById('compressAction');
-  const lineLoader     = document.getElementById('lineLoader');
-
-  btn.disabled = true;
-  compressAction.style.display = 'none';
-  progressWrap.classList.add('show');
-  lineLoader.classList.add('indeterminate');
-  setProgress(0, 'Starting compression...');
-  await tick();
-
-  try {
-    lineLoader.classList.remove('indeterminate');
-
-    const quality = currentQuality / 100;
-    const scale   = quality < 0.35 ? 0.8 : quality < 0.6  ? 1.0 : 1.2;
-    const newDoc = await PDFLib.PDFDocument.create();
-
-    for(let i = 0; i < totalPages; i++) {
-      const pct = Math.round(((i) / totalPages) * 90);
-      setProgress(pct, `Compressing page ${i + 1} of ${totalPages}...`);
-      await tick();
-
-      const pg = await pdfJsDoc.getPage(i + 1);
-      const vp = pg.getViewport({ scale });
-      const cv = document.createElement('canvas');
-      cv.width  = Math.floor(vp.width);
-      cv.height = Math.floor(vp.height);
-      const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      await pg.render({ canvasContext: ctx, viewport: vp }).promise;
-
-      const jpegDataUrl = cv.toDataURL('image/jpeg', quality);
-      const base64      = jpegDataUrl.replace(/^data:image\/jpeg;base64,/, '');
-      const jpegBytes   = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-
-      const img         = await newDoc.embedJpg(jpegBytes);
-      const pageDims    = img.scale(1 / scale);
-      const page        = newDoc.addPage([pageDims.width, pageDims.height]);
-      page.drawImage(img, { x: 0, y: 0, width: pageDims.width, height: pageDims.height });
-    }
-
-    setProgress(92, 'Saving compressed PDF...');
-    await tick();
-
-    const finalBytes = await newDoc.save({ useObjectStreams: true });
-
-    setProgress(100, 'Done!');
-    await new Promise(r => setTimeout(r, 300));
-
-    resultBlob = new Blob([finalBytes], { type: 'application/pdf' });
-    triggerDownload(resultBlob, resultName);
-
-    progressWrap.classList.remove('show');
-    compressAction.style.display = 'flex';
-    btn.disabled = false;
-
-    showResultPanel(finalBytes);
-
-  } catch(err) {
-    console.error('Compress error:', err);
-    progressWrap.classList.remove('show');
-    compressAction.style.display = 'flex';
-    btn.disabled = false;
-    setProgress(0, 'Compressing...');
-    showToast('Error: ' + err.message, 'error');
-  }
-}
-
-function showResultPanel(bytes) {
-  const saved = origSize - bytes.length;
-  const pct   = Math.round(Math.max(0, (saved / origSize) * 100));
-
-  document.getElementById('resOrig').textContent = formatSize(origSize);
-  document.getElementById('resComp').textContent = formatSize(bytes.length);
-  document.getElementById('resSaved').textContent = `${pct}% smaller — ${formatSize(Math.max(0, saved))} saved`;
-
-  document.getElementById('resultPanel').classList.add('active');
-  document.getElementById('resultPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  showToast(`Compressed! ${pct}% smaller`, 'success');
-}
-
-function downloadResult() {
-  if(resultBlob) triggerDownload(resultBlob, resultName);
-}
-
-function triggerDownload(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a   = document.createElement('a');
-  a.href    = url; a.download = name;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
-
-function resetTool() {
-  pdfBytes = null; pdfJsDoc = null; origSize = 0; totalPages = 0;
-  resultBlob = null; currentQuality = 72; activePreset = 'ebook';
-
-  document.getElementById('toolPanel').classList.remove('active');
-  document.getElementById('resultPanel').classList.remove('active');
-  document.getElementById('uploadZone').style.display = '';
-  document.getElementById('fileInput').value = '';
-  setQuality('ebook');
-  window.scrollTo({ top:0, behavior:'smooth' });
-}
-
-function setProgress(pct, lbl) {
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressPct').textContent  = pct + '%';
-  if(lbl) document.getElementById('progressLbl').textContent = lbl;
-}
-
-function tick() { return new Promise(r => setTimeout(r, 12)); }
-
-function formatSize(b) {
-  if(b < 1024)      return b + ' B';
-  if(b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
-  return (b/(1024*1024)).toFixed(2) + ' MB';
-}
-
-function showToast(msg, type) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className   = 'toast show' + (type ? ' '+type : '');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 3500);
-}
-</script>
+<script src="compress.js"></script>
 </body>
 </html>
