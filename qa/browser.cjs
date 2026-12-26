@@ -247,6 +247,7 @@ await test('compression modes, text, links and exact original fallback',async()=
   await page.setViewportSize({width:1024,height:780});
  });
 
+ await require('./tasks.cjs')({page,open,test,sample});
  await test('server round trip',async()=>{
   await open('protect-pdf.html');await page.locator('#pdfInput').setInputFiles(sample);await page.locator('#pdfPassword').fill('sample-123');
   const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#btnProtect').last().click()]);
